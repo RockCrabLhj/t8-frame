@@ -11,131 +11,137 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Roboto:ital,wght@0,700;0,900;1,900&display=swap" rel="stylesheet">
 <style>
-/* 게임 앱 느낌: 거친 질감의 어두운 배경, 노란 포인트, 기울어진 탭과 버튼 (메인 화면과 같은 언어) */
-:root{color-scheme:dark;--bg:#1a1a1a;--ink:#f2f2f2;--soft:#9b9b9b;--line:#2c2c2c;--panel:#262626;--red:#ff4b55;--green:#45d58c;--amber:#f5c518;--y:#f5c518;--chip:#3a3a3a;--tex:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* hallmark: tokens only | critique: in-game frame readout on a scratched dark ground, one yellow accent, slanted controls
+   waiver: uppercase character names and roster tags kept, the user asked for the in-game select screen look */
+:root{
+  color-scheme:dark;
+  --bg:#1a1a1a; --surface-1:#222222; --surface-2:#2c2c2c; --surface-3:#3a3a3a; --surface-4:#4d4d4d;
+  --ink:#f2f2f2; --ink-2:#c9c9c9; --soft:#9b9b9b; --faint:#7a7a7a; --line:#2a2a2a; --shade:#000000;
+  --accent:#f5c518; --on-accent:#111111; --accent-wash:rgb(245 197 24 / .08);
+  --plus:#45d58c; --punish:#ff4b55; --punish-ink:#ff7b82; --punish-wash:rgb(255 75 85 / .18); --accent-tint:rgb(245 197 24 / .16);
+  --stripe:rgb(255 255 255 / .025);
+  --btn-on:#b3121f; --btn-on-edge:#4d070c; --btn-off:#dcdcdc; --btn-off-edge:#555555;
+  --dir-fill:#f2f2f2; --dir-hold:#0d0d0d;
+  --font-body:"Noto Sans KR",system-ui,sans-serif; --font-display:"Roboto","Noto Sans KR",system-ui,sans-serif;
+  --gutter:max(4vw,16px);
+  --tex:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
+}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:15px/1.5 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
-.wrap{max-width:980px;margin:0 auto;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
-header.top{padding-block:20px 6px}
-h1{font:700 clamp(26px,4.5vw,34px)/1.15 "Noto Sans KR",system-ui,sans-serif;letter-spacing:-.01em;margin:0;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
-h1 small{font:500 14px "Noto Sans KR",sans-serif;color:var(--soft);letter-spacing:0}
+html,body{margin:0;overflow-x:clip}
+html{scroll-padding-block-start:180px;-webkit-text-size-adjust:100%}
+body{background:var(--bg) var(--tex);color:var(--ink);font:0.9375rem/1.5 var(--font-body);-webkit-font-smoothing:antialiased}
 body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
-.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding-block:10px}
+button,a{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding-left:max(var(--gutter),env(safe-area-inset-left,0px));padding-right:max(var(--gutter),env(safe-area-inset-right,0px))}
+
+/* 기울어진 조각: 탭, 버튼, 태그 공통 */
+.slant{clip-path:polygon(var(--cut,9px) 0,100% 0,calc(100% - var(--cut,9px)) 100%,0 100%)}
+
+/* 캐릭터 선택 화면 */
+#home{min-height:100dvh;background:radial-gradient(ellipse at 50% 0%,var(--surface-2) 0%,transparent 65%);padding-block:calc(env(safe-area-inset-top,0px) + 28px) 40px}
+#home .in{max-width:900px;margin:0 auto;padding-left:max(var(--gutter),env(safe-area-inset-left,0px));padding-right:max(var(--gutter),env(safe-area-inset-right,0px))}
+#home h2.ttl{font:900 clamp(30px,7.5vw,46px)/1.05 var(--font-display);color:var(--accent);text-align:center;margin:8px 0 6px;overflow-wrap:break-word}
+#home .hsub{text-align:center;color:var(--soft);font-size:0.8125rem;margin:0 0 22px}
+#home .tag{--cut:22px;display:inline-flex;align-items:baseline;gap:8px;background:var(--surface-4);color:var(--accent);font:italic 900 clamp(17px,4.4vw,22px)/1 var(--font-display);padding:14px 40px 14px var(--gutter);margin:26px 0 18px calc(-1 * var(--gutter));clip-path:polygon(0 0,100% 0,calc(100% - var(--cut)) 100%,0 100%);text-transform:uppercase}
+#home .tag small{font:500 0.75rem var(--font-body);color:var(--ink-2);font-style:normal;text-transform:none}
+.cgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px}
+@media(min-width:720px){.cgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.cbtn{--cut:16px;all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;justify-content:center;min-height:58px;padding:6px 26px 6px 28px;background:var(--surface-4);clip-path:polygon(var(--cut) 0,100% 0,calc(100% - var(--cut)) 100%,0 100%);transition:background-color .12s ease-out}
+.cbtn b{font:italic 900 clamp(17px,4.6vw,21px)/1.1 var(--font-display);color:var(--ink);text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cbtn span{font:500 0.75rem/1.3 var(--font-body);color:var(--ink-2)}
+.cbtn:active{background:var(--accent)}
+.cbtn:active b,.cbtn:active span{color:var(--on-accent)}
+.cbtn:focus-visible{outline:none;background:var(--accent)}
+.cbtn:focus-visible b,.cbtn:focus-visible span{color:var(--on-accent)}
+@media(hover:hover){.cbtn:hover{background:var(--accent)}.cbtn:hover b,.cbtn:hover span{color:var(--on-accent)}}
+#home footer{padding-inline:0}
+
+/* 프레임표 화면 */
+header.top{padding-block:18px 8px}
+.back{--cut:10px;all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:32px;margin-bottom:12px;padding:0 22px 0 12px;background:var(--surface-3);color:var(--ink-2);font:700 0.8125rem var(--font-body);clip-path:polygon(0 0,100% 0,calc(100% - var(--cut)) 100%,0 100%)}
+.back svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.5}
+.back:active,.back:focus-visible{outline:none;background:var(--accent);color:var(--on-accent)}
+@media(hover:hover){.back:hover{background:var(--accent);color:var(--on-accent)}}
+.titlerow{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h1{margin:0;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+h1 #cname{font:italic 900 clamp(30px,7vw,44px)/1 var(--font-display);color:var(--accent);text-transform:uppercase;overflow-wrap:break-word}
+h1 small{font:500 0.9375rem var(--font-body);color:var(--ink-2)}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgb(26 26 26 / .96);box-shadow:0 2px 0 var(--shade);padding-block:10px}
+.bar .mini{display:none}
 .row1{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
-select,input[type=search]{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;height:44px;padding:0 12px;width:100%}
-select{font-weight:700;appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--soft) 50%),linear-gradient(135deg,var(--soft) 50%,transparent 50%);background-position:calc(100% - 18px) 19px,calc(100% - 13px) 19px;background-size:5px 5px;background-repeat:no-repeat;padding-right:30px}
-input:focus,select:focus,button:focus-visible{outline:2px solid var(--red);outline-offset:1px}
-.chips{display:flex;gap:6px;overflow-x:auto;padding-top:8px;scrollbar-width:none}
+input[type=search]{font:inherit;font-size:1rem;color:var(--ink);background:var(--surface-2);border:0;border-bottom:2px solid var(--surface-3);border-radius:0;height:46px;padding:0 12px;width:100%}
+input[type=search]:focus{outline:0;border-bottom-color:var(--accent)}
+input[type=search]::placeholder{color:var(--faint)}
+.frow{display:flex;align-items:flex-end;gap:10px}
+.chips{display:flex;gap:4px;overflow-x:auto;padding-top:10px;scrollbar-width:none;flex:1 1 auto;overscroll-behavior-x:contain}
 .chips::-webkit-scrollbar{display:none}
-.chip{flex:none;font:500 13.5px "Noto Sans KR",sans-serif;color:var(--ink);background:var(--chip);border:1px solid transparent;border-radius:999px;height:34px;padding:0 12px;cursor:pointer;white-space:nowrap}
-.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:700}
-.chip.sort{background:transparent;border-color:var(--line)}
-.chip.sort[aria-pressed=true]{background:var(--ink);border-color:var(--ink)}
-.meta{display:flex;justify-content:space-between;gap:12px;color:var(--soft);font-size:13px;padding-block:10px 4px}
-.meta button{font:inherit;color:var(--soft);background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
+.chip{--cut:9px;flex:none;border:0;border-radius:0;background:var(--surface-3);color:var(--ink);font:700 0.84375rem var(--font-body);height:34px;padding:0 20px;cursor:pointer;white-space:nowrap;clip-path:polygon(var(--cut) 0,100% 0,calc(100% - var(--cut)) 100%,0 100%);transition:background-color .12s ease-out}
+.chip:active{background:var(--surface-4)}
+@media(hover:hover){.chip:hover{background:var(--surface-4)}}
+.chip[aria-pressed=true]{background:var(--accent);color:var(--on-accent)}
+.chip:focus-visible{outline:none;box-shadow:inset 0 -3px 0 var(--accent)}
+#nota{flex:none;margin-left:auto;background:var(--surface-2);color:var(--ink-2);font-size:0.78125rem}
+#nota[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--soft);font-size:0.8125rem;padding-block:12px 2px}
 .legend{display:flex;gap:14px;flex-wrap:wrap}
-.hd{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,4.2em);gap:6px;color:var(--soft);font-size:12.5px;padding:6px 0;border-bottom:2px solid var(--ink)}
-.hd span:not(:first-child),.num{text-align:right}
+.hd{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,4.2em);gap:6px;align-items:end;color:var(--soft);font-size:0.75rem;padding:6px 10px;border-bottom:2px solid var(--accent)}
+.hd>span{padding-bottom:4px}
 .hd button{all:unset;box-sizing:border-box;text-align:right;cursor:pointer;color:var(--soft);white-space:nowrap;padding:4px 0;min-height:32px}
-.hd button:hover,.hd button[aria-sort]{color:var(--ink);font-weight:700}
-.hd button:focus-visible{outline:2px solid var(--red)}
-.hd .ar{color:var(--red);font-size:.85em;margin-right:2px}
-.sec{font:700 13px "Noto Sans KR",sans-serif;color:var(--amber);padding:18px 0 4px;border-bottom:1px solid var(--line)}
+.hd button[aria-sort]{color:var(--accent);font-weight:700}
+@media(hover:hover){.hd button:hover{color:var(--ink)}}
+.hd .ar{color:var(--accent);font-size:.85em;margin-right:2px}
+.num{text-align:right}
 .mv{border-bottom:1px solid var(--line)}
-.mv>button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) repeat(3,4.2em);gap:6px;align-items:center;width:100%;padding:10px 0;cursor:pointer}
-.mv>button:focus-visible{outline:2px solid var(--red)}
-.mv>button:hover .cmd{color:var(--red)}
-.cmd{font:700 16px/1.3 "Noto Sans KR",system-ui,sans-serif;overflow-wrap:anywhere}
-.sub{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:3px;font-size:12.5px;color:var(--soft)}
+#list .mv:nth-child(odd){background:var(--stripe)}
+.mv>button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) repeat(3,4.2em);gap:6px;align-items:center;width:100%;padding:10px;cursor:pointer}
+.mv>button:active{background:var(--accent-wash)}
+@media(hover:hover){.mv>button:hover{background:var(--accent-wash)}}
+.mv>button:focus-visible{outline:none;box-shadow:inset 0 0 0 2px var(--accent)}
+.mv>button[aria-expanded=true]{background:var(--accent-wash);box-shadow:inset 3px 0 0 var(--accent)}
+.cmd{font:700 1rem/1.3 var(--font-body);overflow-wrap:anywhere}
+.cmd.icons{line-height:1.75}
+.sub{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:3px;font-size:0.78125rem;color:var(--soft)}
 .lv{display:inline-flex;gap:2px}
-.lv b{font:700 11px/1 "Noto Sans KR",sans-serif;padding:3px 4px;border-radius:4px;background:var(--chip);color:var(--ink)}
-.lv b.l{background:color-mix(in srgb,var(--red) 18%,transparent);color:var(--red)}
-.lv b.t{background:color-mix(in srgb,var(--amber) 20%,transparent);color:var(--amber)}
-.num{font:700 16px/1.15 "Noto Sans KR",system-ui,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
-.num small{display:block;font:400 11px "Noto Sans KR",sans-serif;color:var(--soft);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.plus{color:var(--green)}.minus{color:var(--ink)}.punish{color:var(--red)}.na{color:var(--soft);font-weight:400}
-.det{padding:2px 0 14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:14px}
-.det dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 12px;margin:0;font-size:14px}
-.det dt{color:var(--soft)}
-.det dd{margin:0;font-weight:500;overflow-wrap:anywhere}
-.det ul{margin:0;padding-left:18px;font-size:14px;color:var(--ink)}
-.det li.in{list-style:circle;margin-left:16px;color:var(--soft)}
+.lv b{font:700 0.6875rem/1 var(--font-body);padding:3px 4px;background:var(--surface-3);color:var(--ink)}
+.lv b.l{background:var(--punish-wash);color:var(--punish-ink)}
+.lv b.t{background:var(--accent-tint);color:var(--accent)}
+.num{font:700 1rem/1.15 var(--font-body);font-variant-numeric:tabular-nums;white-space:nowrap}
+.num small{display:block;font:400 0.6875rem var(--font-body);color:var(--soft);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.plus{color:var(--plus)}.minus{color:var(--ink)}.punish{color:var(--punish)}.na{color:var(--soft);font-weight:400}
+
+/* 펼친 행: 숫자 칸 + 비고 */
+.det{padding:6px 10px 16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:14px;box-shadow:inset 3px 0 0 var(--accent);background:var(--accent-wash)}
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(7.5em,1fr));gap:2px;align-content:start}
+.stat{background:var(--surface-1);padding:7px 10px}
+.stat dt{font-size:0.6875rem;color:var(--soft)}
+.stat dd{margin:1px 0 0;font:700 0.875rem/1.3 var(--font-body);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.notes{margin:0;padding-left:18px;font-size:0.875rem;line-height:1.55;color:var(--ink)}
+.notes li+li{margin-top:2px}
+.notes li.in{list-style:circle;margin-left:16px;color:var(--soft)}
+.det .none{margin:0;color:var(--soft);font-size:0.875rem}
 .empty{padding:48px 0;text-align:center;color:var(--soft)}
-footer{color:var(--soft);font-size:13px;padding-block:28px 40px}
-footer a{color:inherit}
+footer{color:var(--soft);font-size:0.8125rem;padding-block:28px 40px;border-top:1px solid var(--line);margin-top:24px}
+footer a{color:inherit;text-underline-offset:2px}
+
+/* 커맨드 아이콘 */
 .cmd .ki{width:1.5em;height:1.5em;vertical-align:-.42em;display:inline-block;margin-right:1px}
-.kf{fill:#f2f2f2;stroke:#f2f2f2;stroke-width:1.5;stroke-linejoin:round}
-.kh{fill:#0d0d0d;stroke:#f2f2f2;stroke-width:1.5;stroke-linejoin:round}
-.kn{font:800 8.5px "Noto Sans KR",sans-serif;text-anchor:middle;fill:var(--ink)}
-.kp{fill:#b3121f;stroke:#4d070c;stroke-width:1.1}
-.ko{fill:#dcdcdc;stroke:#555;stroke-width:1.1}
+.kf{fill:var(--dir-fill);stroke:var(--dir-fill);stroke-width:1.5;stroke-linejoin:round}
+.kh{fill:var(--dir-hold);stroke:var(--dir-fill);stroke-width:1.5;stroke-linejoin:round}
+.kp{fill:var(--btn-on);stroke:var(--btn-on-edge);stroke-width:1.1}
+.ko{fill:var(--btn-off);stroke:var(--btn-off-edge);stroke-width:1.1}
 .kseq{white-space:nowrap}
 .kseq::before{content:"[";font-weight:700}
 .kseq::after{content:"]";font-weight:700}
 .kc{color:var(--soft);margin:0 2px 0 0}
-.kt{font:700 .82em "Noto Sans KR",sans-serif;margin-right:3px}
-.cmd.icons{line-height:1.75}
-.titlerow{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-#nota{background:transparent}
-#nota[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-@media(max-width:600px){.hd,.mv>button{grid-template-columns:minmax(0,1fr) repeat(3,3.5em)}.num{font-size:15px}.det{grid-template-columns:minmax(0,1fr)}}
-/* 메인(캐릭터 선택) 화면: 늘 어두운 배경 */
-body[data-view=home]{background:#1a1a1a}
-#home{--y:#f5c518;color:#fff;min-height:100svh;background-color:#1a1a1a;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E"),radial-gradient(ellipse at 50% 0%,#2e2e2e 0%,#1a1a1a 65%);padding-block:calc(env(safe-area-inset-top,0px) + 28px) 40px}
-#home .in{max-width:900px;margin:0 auto;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
-#home h2.ttl{font:900 clamp(30px,7.5vw,46px)/1.05 "Roboto",system-ui,sans-serif;color:var(--y);text-align:center;margin:8px 0 6px;letter-spacing:.01em}
-#home .hsub{text-align:center;color:#9a9a9a;font-size:13px;margin:0 0 22px}
-#home .tag{display:inline-block;background:#4a4a4a;color:var(--y);font:italic 900 clamp(17px,4.4vw,22px)/1 "Roboto",sans-serif;padding:14px 40px 14px max(4vw,16px);margin:26px 0 18px calc(-1 * max(4vw,16px));clip-path:polygon(0 0,100% 0,calc(100% - 22px) 100%,0 100%);text-transform:uppercase}
-#home .tag small{font:500 12px "Noto Sans KR",sans-serif;color:#cfcfcf;margin-left:8px;font-style:normal}
-.cgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px}
-@media(min-width:720px){.cgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.cbtn{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;justify-content:center;min-height:58px;padding:6px 26px 6px 28px;background:#4d4d4d;clip-path:polygon(16px 0,100% 0,calc(100% - 16px) 100%,0 100%);transition:background .12s}
-.cbtn b{font:italic 900 clamp(17px,4.6vw,21px)/1.1 "Roboto",sans-serif;color:#fff;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cbtn span{font:500 12px/1.3 "Noto Sans KR",sans-serif;color:#bdbdbd}
-.cbtn:hover,.cbtn:focus-visible{background:var(--y)}
-.cbtn:hover b,.cbtn:focus-visible b,.cbtn:hover span,.cbtn:focus-visible span{color:#111}
-#home footer{color:#8a8a8a;padding-inline:0}
-#home footer a{color:inherit}
-.back{all:unset;cursor:pointer;font:700 14px "Noto Sans KR",sans-serif;color:var(--soft);display:inline-flex;align-items:center;gap:4px;min-height:36px}
-.back:hover{color:var(--ink)}
-@media (prefers-reduced-motion:reduce){.cbtn{transition:none}}
-/* 프레임표 화면을 메인 화면과 같은 스타일로 */
-body{background:var(--bg) var(--tex)}
-header.top{padding-block:18px 8px}
-.back{font:italic 900 13px "Roboto","Noto Sans KR",sans-serif;text-transform:uppercase;color:#cfcfcf;background:#3a3a3a;padding:0 22px 0 14px;min-height:30px;clip-path:polygon(0 0,100% 0,calc(100% - 10px) 100%,0 100%);margin-bottom:12px}
-.back:hover,.back:focus-visible{background:var(--y);color:#111}
-h1{align-items:baseline}
-h1 #cname{font:italic 900 clamp(30px,7vw,44px)/1 "Roboto",sans-serif;color:var(--y);text-transform:uppercase;letter-spacing:.005em}
-h1 small{font:500 15px "Noto Sans KR",sans-serif;color:#cfcfcf}
-.bar{background:rgba(26,26,26,.96);border-bottom:0;box-shadow:0 2px 0 #000}
-input[type=search]{border:0;border-radius:0;background:#262626;border-bottom:2px solid #3a3a3a;height:46px}
-input[type=search]:focus{outline:0;border-bottom-color:var(--y)}
-input[type=search]::placeholder{color:#7d7d7d}
-.chips{gap:4px;padding-top:10px}
-.chip,.chip.sort{border:0;border-radius:0;background:#3a3a3a;color:#e6e6e6;font:700 13.5px "Noto Sans KR",sans-serif;height:34px;padding:0 20px;clip-path:polygon(9px 0,100% 0,calc(100% - 9px) 100%,0 100%)}
-.chip:hover{background:#4d4d4d}
-.chip[aria-pressed=true],.chip.sort[aria-pressed=true]{background:var(--y);color:#111}
-#nota{background:#3a3a3a;font-size:12.5px;height:30px}
-.meta{padding-block:12px 2px}
-.hd{border-bottom:2px solid var(--y);padding:6px 10px;font-size:12px;letter-spacing:.02em}
-.hd button[aria-sort]{color:var(--y)}
-.hd .ar{color:var(--y)}
-.sec{display:inline-block;background:#4a4a4a;color:var(--y);font:italic 900 14px "Roboto","Noto Sans KR",sans-serif;text-transform:uppercase;padding:7px 26px 7px 12px;margin:20px 0 6px;border:0;clip-path:polygon(0 0,100% 0,calc(100% - 12px) 100%,0 100%)}
-.mv{border-bottom:1px solid #262626}
-#list .mv:nth-child(odd){background:rgba(255,255,255,.025)}
-.mv>button{padding:10px}
-.mv>button:hover{background:rgba(245,197,24,.06)}
-.mv>button:hover .cmd{color:var(--ink)}
-.mv>button[aria-expanded=true]{background:rgba(245,197,24,.08);box-shadow:inset 3px 0 0 var(--y)}
-.det{padding:4px 10px 16px}
-.lv b{border-radius:0;background:#3a3a3a;color:#e6e6e6}
-.lv b.l{background:rgba(255,75,85,.18);color:#ff7b82}
-.lv b.t{background:rgba(245,197,24,.16);color:var(--y)}
-footer{border-top:1px solid #2c2c2c;margin-top:24px}
-.frow{display:flex;align-items:flex-end;gap:10px}
-.frow .chips{flex:1 1 auto}
-.frow #nota{flex:none;margin-left:auto;height:34px}
+.kt{font:700 .82em var(--font-body);margin-right:3px}
+
+@media(max-width:600px){
+  .hd,.mv>button{grid-template-columns:minmax(0,1fr) repeat(3,3.5em)}
+  .num{font-size:0.9375rem}
+  .det{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){.cbtn,.chip{transition:none}}
 </style>
 
 <section id="home" hidden>
@@ -143,18 +149,18 @@ footer{border-top:1px solid #2c2c2c;margin-top:24px}
     <h2 class="ttl">CHARACTER LIST</h2>
     <p class="hsub" id="homecount"></p>
     <div id="roster"></div>
-    <footer>프레임 데이터 출처: <a href="https://tekkendocs.com">tekkendocs.com</a> · <a href="https://wavu.wiki">Wavu Wiki</a> 기여자 · rbnorway.org. 비공식 팬 제작 도구입니다.</footer>
+    <footer>프레임 데이터는 <a href="https://tekkendocs.com">tekkendocs.com</a>과 <a href="https://wavu.wiki">Wavu Wiki</a> 기여자들이 정리한 것이며, rbnorway.org에도 감사를 전합니다. 비공식 팬 제작 도구입니다.</footer>
   </div>
 </section>
 <div id="frames" hidden>
 <header class="top wrap">
-  <button class="back" id="back">← 캐릭터 목록</button>
+  <button class="back" id="back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>캐릭터 목록</button>
   <div class="titlerow"><h1><span id="cname"></span> <small id="count"></small></h1></div>
 </header>
 <div class="bar">
   <div class="wrap">
     <div class="row1">
-      <input id="q" type="search" placeholder="커맨드·기술명 검색 (예: ↘1, df+1)" autocomplete="off" aria-label="검색">
+      <input id="q" type="search" placeholder="커맨드나 기술명으로 검색 (예: df+1)" autocomplete="off" aria-label="검색">
     </div>
     <div class="frow"><div class="chips" id="filters" aria-label="필터"></div><button id="nota" class="chip sort" aria-pressed="false" title="표기 방식 전환">원문 표기로 보기</button></div>
   </div>
@@ -165,8 +171,8 @@ footer{border-top:1px solid #2c2c2c;margin-top:24px}
   <div id="list"><p class="empty">데이터를 불러오는 중…</p></div>
 </main>
 <footer class="wrap">
-  프레임 데이터 출처: <a href="https://tekkendocs.com">tekkendocs.com</a> · <a href="https://wavu.wiki">Wavu Wiki</a> 기여자 · rbnorway.org.
-  표기: 흰색으로 채운 화살표는 방향(별은 중립), 안이 검은 화살표는 방향 유지, 4버튼 아이콘은 빨간 버튼이 누르는 버튼(왼쪽 위 LP·오른쪽 위 RP·왼쪽 아래 LK·오른쪽 아래 RK), [ ]는 연속 입력입니다. i는 발생, 프레임 뒤 a·d·c·g 등은 원문 기호 그대로입니다. 자세 약칭(NSS, LFS 등)은 원문 그대로 둡니다.<br>
+  흰색으로 채운 화살표는 방향, 별은 중립, 안이 검은 화살표는 방향 유지입니다. 4버튼 아이콘에서 빨간 버튼이 누르는 버튼이고(왼쪽 위 LP, 오른쪽 위 RP, 왼쪽 아래 LK, 오른쪽 아래 RK), [ ]는 연속 입력입니다. 프레임 뒤 a, d, c, g 같은 기호와 자세 약칭(NSS, LFS 등)은 원문 그대로 둡니다.<br>
+  프레임 데이터는 <a href="https://tekkendocs.com">tekkendocs.com</a>과 <a href="https://wavu.wiki">Wavu Wiki</a> 기여자들이 정리한 것이며, rbnorway.org에도 감사를 전합니다.<br>
   비공식 팬 제작 도구이며 게임 패치에 따라 값이 다를 수 있습니다. 행을 누르면 상세 정보가 열립니다.
 </footer>
 </div>
@@ -246,7 +252,7 @@ const totalDmg = s => String(s||'').split(',').reduce((a,x) => a + (parseInt(x,1
 
 function render(){
   chipRow($('#filters'), FILTERS, filt, k => { filt = filt === k ? '' : k; render(); });   // 다시 누르면 전체로
-  $('#hd').innerHTML = '<span>커맨드 · 판정</span>' + COLS.map(([k,l]) => {
+  $('#hd').innerHTML = '<span>커맨드와 판정</span>' + COLS.map(([k,l]) => {
     const on = sort === k;
     return `<button data-col="${k}"${on ? ` aria-sort="${dir > 0 ? 'ascending' : 'descending'}"` : ''} title="${l} 기준 정렬">${on ? `<span class="ar">${dir > 0 ? '▲' : '▼'}</span>` : ''}${l}</button>`;
   }).join('');
@@ -273,9 +279,9 @@ function render(){
 function detail(m){
   const F = ko ? KO.frame : x => x;
   const rows = [['판정', ko ? KO.lv(m.lv) : m.lv],['데미지', m.dmg],['발생', m.st],['가드 시', F(m.blk)],['히트 시', F(m.hit)],['카운터 히트', F(m.ch)],['회피 판정', ko ? KO.crush(m.crush) : m.crush],['회복', m.recv],['총 프레임', m.tot],['다른 입력', showCmd(m.alt)],['원문 커맨드', ko ? m.cmd : '']]
-    .filter(r => r[1]).map(([k,v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('');
-  const notes = m.notes.length ? '<ul>' + m.notes.map(n => `<li class="${n.startsWith('  ') ? 'in' : ''}">${esc(ko ? KO.note(n.trim()) : n.trim())}</li>`).join('') + '</ul>' : '<p class="na" style="margin:0">비고 없음</p>';
-  return `<div class="det"><dl>${rows}</dl><div>${notes}</div></div>`;
+    .filter(r => r[1]).map(([k,v]) => `<div class="stat"><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('');
+  const notes = m.notes.length ? '<ul class="notes">' + m.notes.map(n => `<li class="${n.startsWith('  ') ? 'in' : ''}">${esc(ko ? KO.note(n.trim()) : n.trim())}</li>`).join('') + '</ul>' : '<p class="none">비고 없음</p>';
+  return `<div class="det"><dl class="stats">${rows}</dl><div>${notes}</div></div>`;
 }
 
 $('#list').addEventListener('click', e => {
@@ -319,7 +325,7 @@ function renderHome(){
   const dlc = new Set(ROSTER.flatMap(r => r[2] || []));
   const byId = Object.fromEntries(chars.map(c => [c.id, c]));
   const base = chars.filter(c => !dlc.has(c.id)).sort((a,b) => enName(a).localeCompare(enName(b)));
-  $('#homecount').textContent = `철권8 프레임표 · ${chars.length}명 · 기술 ${chars.reduce((a,c)=>a+c.n,0).toLocaleString('ko-KR')}개`;
+  $('#homecount').textContent = `캐릭터 ${chars.length}명, 기술 ${chars.reduce((a,c)=>a+c.n,0).toLocaleString('ko-KR')}개의 프레임 데이터`;
   $('#roster').innerHTML = ROSTER.map(([ko, en, ids]) => {
     const list = ids ? ids.map(id => byId[id]).filter(Boolean) : base;
     if(!list.length) return '';
