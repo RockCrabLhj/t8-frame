@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>철권8 프레임표</title>
+<meta name="theme-color" content="#1a1a1a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Roboto:ital,wght@0,700;0,900;1,900&display=swap" rel="stylesheet">
+<style>
+/* 게임 앱 느낌: 거친 질감의 어두운 배경, 노란 포인트, 기울어진 탭과 버튼 (메인 화면과 같은 언어) */
+:root{color-scheme:dark;--bg:#1a1a1a;--ink:#f2f2f2;--soft:#9b9b9b;--line:#2c2c2c;--panel:#262626;--red:#ff4b55;--green:#45d58c;--amber:#f5c518;--y:#f5c518;--chip:#3a3a3a;--tex:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E")}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:980px;margin:0 auto;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+header.top{padding-block:20px 6px}
+h1{font:700 clamp(26px,4.5vw,34px)/1.15 "Noto Sans KR",system-ui,sans-serif;letter-spacing:-.01em;margin:0;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+h1 small{font:500 14px "Noto Sans KR",sans-serif;color:var(--soft);letter-spacing:0}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding-block:10px}
+.row1{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+select,input[type=search]{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;height:44px;padding:0 12px;width:100%}
+select{font-weight:700;appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--soft) 50%),linear-gradient(135deg,var(--soft) 50%,transparent 50%);background-position:calc(100% - 18px) 19px,calc(100% - 13px) 19px;background-size:5px 5px;background-repeat:no-repeat;padding-right:30px}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--red);outline-offset:1px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-top:8px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;font:500 13.5px "Noto Sans KR",sans-serif;color:var(--ink);background:var(--chip);border:1px solid transparent;border-radius:999px;height:34px;padding:0 12px;cursor:pointer;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:700}
+.chip.sort{background:transparent;border-color:var(--line)}
+.chip.sort[aria-pressed=true]{background:var(--ink);border-color:var(--ink)}
+.meta{display:flex;justify-content:space-between;gap:12px;color:var(--soft);font-size:13px;padding-block:10px 4px}
+.meta button{font:inherit;color:var(--soft);background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
+.legend{display:flex;gap:14px;flex-wrap:wrap}
+.hd{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,4.2em);gap:6px;color:var(--soft);font-size:12.5px;padding:6px 0;border-bottom:2px solid var(--ink)}
+.hd span:not(:first-child),.num{text-align:right}
+.hd button{all:unset;box-sizing:border-box;text-align:right;cursor:pointer;color:var(--soft);white-space:nowrap;padding:4px 0;min-height:32px}
+.hd button:hover,.hd button[aria-sort]{color:var(--ink);font-weight:700}
+.hd button:focus-visible{outline:2px solid var(--red)}
+.hd .ar{color:var(--red);font-size:.85em;margin-right:2px}
+.sec{font:700 13px "Noto Sans KR",sans-serif;color:var(--amber);padding:18px 0 4px;border-bottom:1px solid var(--line)}
+.mv{border-bottom:1px solid var(--line)}
+.mv>button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) repeat(3,4.2em);gap:6px;align-items:center;width:100%;padding:10px 0;cursor:pointer}
+.mv>button:focus-visible{outline:2px solid var(--red)}
+.mv>button:hover .cmd{color:var(--red)}
+.cmd{font:700 16px/1.3 "Noto Sans KR",system-ui,sans-serif;overflow-wrap:anywhere}
+.sub{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:3px;font-size:12.5px;color:var(--soft)}
+.lv{display:inline-flex;gap:2px}
+.lv b{font:700 11px/1 "Noto Sans KR",sans-serif;padding:3px 4px;border-radius:4px;background:var(--chip);color:var(--ink)}
+.lv b.l{background:color-mix(in srgb,var(--red) 18%,transparent);color:var(--red)}
+.lv b.t{background:color-mix(in srgb,var(--amber) 20%,transparent);color:var(--amber)}
+.num{font:700 16px/1.15 "Noto Sans KR",system-ui,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.num small{display:block;font:400 11px "Noto Sans KR",sans-serif;color:var(--soft);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.plus{color:var(--green)}.minus{color:var(--ink)}.punish{color:var(--red)}.na{color:var(--soft);font-weight:400}
+.det{padding:2px 0 14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:14px}
+.det dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 12px;margin:0;font-size:14px}
+.det dt{color:var(--soft)}
+.det dd{margin:0;font-weight:500;overflow-wrap:anywhere}
+.det ul{margin:0;padding-left:18px;font-size:14px;color:var(--ink)}
+.det li.in{list-style:circle;margin-left:16px;color:var(--soft)}
+.empty{padding:48px 0;text-align:center;color:var(--soft)}
+footer{color:var(--soft);font-size:13px;padding-block:28px 40px}
+footer a{color:inherit}
+.cmd .ki{width:1.5em;height:1.5em;vertical-align:-.42em;display:inline-block;margin-right:1px}
+.kf{fill:#f2f2f2;stroke:#f2f2f2;stroke-width:1.5;stroke-linejoin:round}
+.kh{fill:#0d0d0d;stroke:#f2f2f2;stroke-width:1.5;stroke-linejoin:round}
+.kn{font:800 8.5px "Noto Sans KR",sans-serif;text-anchor:middle;fill:var(--ink)}
+.kp{fill:#b3121f;stroke:#4d070c;stroke-width:1.1}
+.ko{fill:#dcdcdc;stroke:#555;stroke-width:1.1}
+.kseq{white-space:nowrap}
+.kseq::before{content:"[";font-weight:700}
+.kseq::after{content:"]";font-weight:700}
+.kc{color:var(--soft);margin:0 2px 0 0}
+.kt{font:700 .82em "Noto Sans KR",sans-serif;margin-right:3px}
+.cmd.icons{line-height:1.75}
+.titlerow{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+#nota{background:transparent}
+#nota[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+@media(max-width:600px){.hd,.mv>button{grid-template-columns:minmax(0,1fr) repeat(3,3.5em)}.num{font-size:15px}.det{grid-template-columns:minmax(0,1fr)}}
+/* 메인(캐릭터 선택) 화면: 늘 어두운 배경 */
+body[data-view=home]{background:#1a1a1a}
+#home{--y:#f5c518;color:#fff;min-height:100svh;background-color:#1a1a1a;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E"),radial-gradient(ellipse at 50% 0%,#2e2e2e 0%,#1a1a1a 65%);padding-block:calc(env(safe-area-inset-top,0px) + 28px) 40px}
+#home .in{max-width:900px;margin:0 auto;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+#home h2.ttl{font:900 clamp(30px,7.5vw,46px)/1.05 "Roboto",system-ui,sans-serif;color:var(--y);text-align:center;margin:8px 0 6px;letter-spacing:.01em}
+#home .hsub{text-align:center;color:#9a9a9a;font-size:13px;margin:0 0 22px}
+#home .tag{display:inline-block;background:#4a4a4a;color:var(--y);font:italic 900 clamp(17px,4.4vw,22px)/1 "Roboto",sans-serif;padding:14px 40px 14px max(4vw,16px);margin:26px 0 18px calc(-1 * max(4vw,16px));clip-path:polygon(0 0,100% 0,calc(100% - 22px) 100%,0 100%);text-transform:uppercase}
+#home .tag small{font:500 12px "Noto Sans KR",sans-serif;color:#cfcfcf;margin-left:8px;font-style:normal}
+.cgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px}
+@media(min-width:720px){.cgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.cbtn{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;justify-content:center;min-height:58px;padding:6px 26px 6px 28px;background:#4d4d4d;clip-path:polygon(16px 0,100% 0,calc(100% - 16px) 100%,0 100%);transition:background .12s}
+.cbtn b{font:italic 900 clamp(17px,4.6vw,21px)/1.1 "Roboto",sans-serif;color:#fff;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cbtn span{font:500 12px/1.3 "Noto Sans KR",sans-serif;color:#bdbdbd}
+.cbtn:hover,.cbtn:focus-visible{background:var(--y)}
+.cbtn:hover b,.cbtn:focus-visible b,.cbtn:hover span,.cbtn:focus-visible span{color:#111}
+#home footer{color:#8a8a8a;padding-inline:0}
+#home footer a{color:inherit}
+.back{all:unset;cursor:pointer;font:700 14px "Noto Sans KR",sans-serif;color:var(--soft);display:inline-flex;align-items:center;gap:4px;min-height:36px}
+.back:hover{color:var(--ink)}
+@media (prefers-reduced-motion:reduce){.cbtn{transition:none}}
+/* 프레임표 화면을 메인 화면과 같은 스타일로 */
+body{background:var(--bg) var(--tex)}
+header.top{padding-block:18px 8px}
+.back{font:italic 900 13px "Roboto","Noto Sans KR",sans-serif;text-transform:uppercase;color:#cfcfcf;background:#3a3a3a;padding:0 22px 0 14px;min-height:30px;clip-path:polygon(0 0,100% 0,calc(100% - 10px) 100%,0 100%);margin-bottom:12px}
+.back:hover,.back:focus-visible{background:var(--y);color:#111}
+h1{align-items:baseline}
+h1 #cname{font:italic 900 clamp(30px,7vw,44px)/1 "Roboto",sans-serif;color:var(--y);text-transform:uppercase;letter-spacing:.005em}
+h1 small{font:500 15px "Noto Sans KR",sans-serif;color:#cfcfcf}
+.bar{background:rgba(26,26,26,.96);border-bottom:0;box-shadow:0 2px 0 #000}
+input[type=search]{border:0;border-radius:0;background:#262626;border-bottom:2px solid #3a3a3a;height:46px}
+input[type=search]:focus{outline:0;border-bottom-color:var(--y)}
+input[type=search]::placeholder{color:#7d7d7d}
+.chips{gap:4px;padding-top:10px}
+.chip,.chip.sort{border:0;border-radius:0;background:#3a3a3a;color:#e6e6e6;font:700 13.5px "Noto Sans KR",sans-serif;height:34px;padding:0 20px;clip-path:polygon(9px 0,100% 0,calc(100% - 9px) 100%,0 100%)}
+.chip:hover{background:#4d4d4d}
+.chip[aria-pressed=true],.chip.sort[aria-pressed=true]{background:var(--y);color:#111}
+#nota{background:#3a3a3a;font-size:12.5px;height:30px}
+.meta{padding-block:12px 2px}
+.hd{border-bottom:2px solid var(--y);padding:6px 10px;font-size:12px;letter-spacing:.02em}
+.hd button[aria-sort]{color:var(--y)}
+.hd .ar{color:var(--y)}
+.sec{display:inline-block;background:#4a4a4a;color:var(--y);font:italic 900 14px "Roboto","Noto Sans KR",sans-serif;text-transform:uppercase;padding:7px 26px 7px 12px;margin:20px 0 6px;border:0;clip-path:polygon(0 0,100% 0,calc(100% - 12px) 100%,0 100%)}
+.mv{border-bottom:1px solid #262626}
+#list .mv:nth-child(odd){background:rgba(255,255,255,.025)}
+.mv>button{padding:10px}
+.mv>button:hover{background:rgba(245,197,24,.06)}
+.mv>button:hover .cmd{color:var(--ink)}
+.mv>button[aria-expanded=true]{background:rgba(245,197,24,.08);box-shadow:inset 3px 0 0 var(--y)}
+.det{padding:4px 10px 16px}
+.lv b{border-radius:0;background:#3a3a3a;color:#e6e6e6}
+.lv b.l{background:rgba(255,75,85,.18);color:#ff7b82}
+.lv b.t{background:rgba(245,197,24,.16);color:var(--y)}
+footer{border-top:1px solid #2c2c2c;margin-top:24px}
+.frow{display:flex;align-items:flex-end;gap:10px}
+.frow .chips{flex:1 1 auto}
+.frow #nota{flex:none;margin-left:auto;height:34px}
+</style>
+
+<section id="home" hidden>
+  <div class="in">
+    <h2 class="ttl">CHARACTER LIST</h2>
+    <p class="hsub" id="homecount"></p>
+    <div id="roster"></div>
+    <footer>프레임 데이터 출처: <a href="https://tekkendocs.com">tekkendocs.com</a> · <a href="https://wavu.wiki">Wavu Wiki</a> 기여자 · rbnorway.org. 비공식 팬 제작 도구입니다.</footer>
+  </div>
+</section>
+<div id="frames" hidden>
+<header class="top wrap">
+  <button class="back" id="back">← 캐릭터 목록</button>
+  <div class="titlerow"><h1><span id="cname"></span> <small id="count"></small></h1></div>
+</header>
+<div class="bar">
+  <div class="wrap">
+    <div class="row1">
+      <input id="q" type="search" placeholder="커맨드·기술명 검색 (예: ↘1, df+1)" autocomplete="off" aria-label="검색">
+    </div>
+    <div class="frow"><div class="chips" id="filters" aria-label="필터"></div><button id="nota" class="chip sort" aria-pressed="false" title="표기 방식 전환">원문 표기로 보기</button></div>
+  </div>
+</div>
+<main class="wrap">
+  <div class="meta"><span id="shown"></span><div class="legend"><span class="plus">+ 이득</span><span>-1~-9 손해</span><span class="punish">-10 이하 딱딜</span></div></div>
+  <div class="hd" id="hd"></div>
+  <div id="list"><p class="empty">데이터를 불러오는 중…</p></div>
+</main>
+<footer class="wrap">
+  프레임 데이터 출처: <a href="https://tekkendocs.com">tekkendocs.com</a> · <a href="https://wavu.wiki">Wavu Wiki</a> 기여자 · rbnorway.org.
+  표기: 흰색으로 채운 화살표는 방향(별은 중립), 안이 검은 화살표는 방향 유지, 4버튼 아이콘은 빨간 버튼이 누르는 버튼(왼쪽 위 LP·오른쪽 위 RP·왼쪽 아래 LK·오른쪽 아래 RK), [ ]는 연속 입력입니다. i는 발생, 프레임 뒤 a·d·c·g 등은 원문 기호 그대로입니다. 자세 약칭(NSS, LFS 등)은 원문 그대로 둡니다.<br>
+  비공식 팬 제작 도구이며 게임 패치에 따라 값이 다를 수 있습니다. 행을 누르면 상세 정보가 열립니다.
+</footer>
+</div>
+
+<script src="ko.js"></script>
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store = { get(k){ try { return localStorage.getItem(k) } catch(e){ return null } }, set(k,v){ try { localStorage.setItem(k,v) } catch(e){} } };
+
+const SEC = {n:'기본기',f:'→ 앞',b:'← 뒤',u:'↑ 위',d:'↓ 아래',df:'↘ 앞아래',db:'↙ 뒤아래',uf:'↗ 앞위',ub:'↖ 뒤위',Heat:'히트 (Heat)',Throws:'잡기',
+  'Motion Input':'커맨드 입력','Motion input':'커맨드 입력',WS:'일어서며 (WS)',Crouch:'앉아서 (FC)',Others:'기타',Other:'기타',BT:'뒤돌아 (BT)','10 Strings':'10연타',SS:'횡이동 (SS)'};
+const secName = s => SEC[s] || s;
+
+const firstNum = s => { const m = String(s||'').match(/[+-]?\d+/); return m ? parseInt(m[0],10) : null; };
+const startNum = s => { const m = String(s||'').match(/i?(\d+)/); return m ? parseInt(m[1],10) : null; };
+const has = (m, re) => re.test(m.notes.join(' ') + ' ' + m.crush + ' ' + m.hit + ' ' + m.ch);
+
+function levelChips(lv){
+  if(!lv) return '';
+  return '<span class="lv">' + lv.split(',').map(t => {
+    const r = t.trim(), x = r.toLowerCase();
+    let k = '', c = '';
+    if(/^t|^th|\(t\)|^r\(/.test(x)) { k='잡기'; c='t'; }
+    else if(x.startsWith('sl')) { k='하'; c='l'; }
+    else if(x.startsWith('sm')) { k='특중'; }
+    else if(x.startsWith('h')) k='상';
+    else if(x.startsWith('m')) k='중';
+    else if(x.startsWith('l')) { k='하'; c='l'; }
+    else if(x.startsWith('ub')) k='가불';
+    else if(x.startsWith('sp')) k='특수';
+    else k = r || '?';
+    if(x.includes('!')) k += '!';
+    return `<b class="${c}" title="${esc(r)}">${esc(k)}</b>`;
+  }).join('') + '</span>';
+}
+
+function frameCell(v, kind){
+  if(v === '' || v == null) return '<span class="num na">–</span>';
+  const n = firstNum(v);
+  let cls = '';
+  if(kind === 'st') cls = '';
+  else if(n == null) cls = '';
+  else if(n > 0) cls = 'plus';
+  else if(kind === 'blk' && n <= -10) cls = 'punish';
+  else cls = 'minus';
+  const main = kind === 'st' ? (startNum(v) ?? v) : (n != null ? (n > 0 ? '+' + n : String(n)) : v);
+  const shortRaw = String(v).replace(/^i/, '');
+  let sub = String(v);
+  if(ko && kind !== 'st'){ const k = KO.frame(sub), rest = k.replace(/^[+-]?\d+\s*/, ''); const lead = k.match(/^[+-]?\d+/); sub = (lead && parseInt(lead[0],10) === n) ? rest : k; }
+  const extra = String(main) !== shortRaw && sub ? `<small title="${esc(v)}">${esc(sub)}</small>` : '';
+  return `<span class="num ${cls}">${esc(main)}${extra}</span>`;
+}
+
+const FILTERS = [
+  ['','전체', () => true],
+  ['heat','히트 관련', m => m.sec === 'Heat' || has(m, /Heat (Engager|Smash|Burst|Dash)/)],
+  ['pc','파워크래시', m => /\bpc\d/.test(m.crush) || has(m, /Power crush/i)],
+  ['homing','호밍', m => has(m, /Homing/)],
+  ['tornado','토네이도', m => has(m, /Tornado/)],
+  ['throw','잡기', m => m.sec === 'Throws' || /^t|^th/i.test(m.lv)],
+];
+const COLS = [['st','발생'],['blk','가드'],['hit','히트']];
+
+let ko = store.get('t8-notation') !== 'raw';
+const showCmd = c => ko ? KO.cmd(c) : c;
+const norm = s => String(s||'').toLowerCase().replace(/\s+/g,'');
+let chars = [], moves = [], cur = '', filt = '', sort = 'base', dir = 1, open = new Set();
+
+function chipRow(el, items, active, on){
+  el.innerHTML = items.map(([k,l]) => `<button class="chip${el.id==='sorts'?' sort':''}" data-k="${k}" aria-pressed="${k===active}">${esc(l)}</button>`).join('');
+  el.onclick = e => { const b = e.target.closest('button'); if(b) on(b.dataset.k); };
+}
+
+const totalDmg = s => String(s||'').split(',').reduce((a,x) => a + (parseInt(x,10)||0), 0);
+
+function render(){
+  chipRow($('#filters'), FILTERS, filt, k => { filt = filt === k ? '' : k; render(); });   // 다시 누르면 전체로
+  $('#hd').innerHTML = '<span>커맨드 · 판정</span>' + COLS.map(([k,l]) => {
+    const on = sort === k;
+    return `<button data-col="${k}"${on ? ` aria-sort="${dir > 0 ? 'ascending' : 'descending'}"` : ''} title="${l} 기준 정렬">${on ? `<span class="ar">${dir > 0 ? '▲' : '▼'}</span>` : ''}${l}</button>`;
+  }).join('');
+  const q = $('#q').value.trim().toLowerCase().replace(/\s+/g,'');
+  const fn = (FILTERS.find(f => f[0] === filt) || [,,() => true])[2];
+  let list = moves.filter(m => fn(m) && (!q || norm(m.cmd).includes(q) || norm(KO.cmd(m.cmd)).includes(q) || m.name.toLowerCase().includes(q) || (m.alt||'').toLowerCase().includes(q)));
+  const key = { st: m => startNum(m.st), blk: m => firstNum(m.blk), hit: m => firstNum(m.hit), dmg: m => totalDmg(m.dmg) || null }[sort];
+  if(key) list = list.map((m,i)=>[m,i,key(m)]).sort((a,b) => {
+    if(a[2] == null || b[2] == null) return (a[2] == null) - (b[2] == null) || a[1]-b[1];   // 값 없는 기술은 항상 맨 뒤
+    return (a[2] - b[2]) * dir || a[1]-b[1];
+  }).map(x=>x[0]);
+  $('#shown').textContent = `${list.length}개 기술` + (list.length !== moves.length ? ` / 전체 ${moves.length}개` : '');
+  if(!list.length){ $('#list').innerHTML = '<p class="empty">조건에 맞는 기술이 없습니다. 검색어나 필터를 바꿔 보세요.</p>'; return; }
+  let html = '', last = null;
+  for(const m of list){
+    const isOpen = open.has(m.id);
+    html += `<div class="mv"><button aria-expanded="${isOpen}" data-id="${esc(m.id)}">
+      <span>${ko ? `<span class="cmd icons" title="${esc(KO.cmd(m.cmd))}">${KO.cmdHTML(m.cmd)}</span>` : `<span class="cmd">${esc(m.cmd)}</span>`}<span class="sub">${levelChips(m.lv)}${m.name ? `<span>${esc(m.name)}</span>` : ''}</span></span>
+      ${frameCell(m.st,'st')}${frameCell(m.blk,'blk')}${frameCell(m.hit,'hit')}</button>${isOpen ? detail(m) : ''}</div>`;
+  }
+  $('#list').innerHTML = html;
+}
+
+function detail(m){
+  const F = ko ? KO.frame : x => x;
+  const rows = [['판정', ko ? KO.lv(m.lv) : m.lv],['데미지', m.dmg],['발생', m.st],['가드 시', F(m.blk)],['히트 시', F(m.hit)],['카운터 히트', F(m.ch)],['회피 판정', ko ? KO.crush(m.crush) : m.crush],['회복', m.recv],['총 프레임', m.tot],['다른 입력', showCmd(m.alt)],['원문 커맨드', ko ? m.cmd : '']]
+    .filter(r => r[1]).map(([k,v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('');
+  const notes = m.notes.length ? '<ul>' + m.notes.map(n => `<li class="${n.startsWith('  ') ? 'in' : ''}">${esc(ko ? KO.note(n.trim()) : n.trim())}</li>`).join('') + '</ul>' : '<p class="na" style="margin:0">비고 없음</p>';
+  return `<div class="det"><dl>${rows}</dl><div>${notes}</div></div>`;
+}
+
+$('#list').addEventListener('click', e => {
+  const b = e.target.closest('.mv>button'); if(!b) return;
+  const id = b.dataset.id; open.has(id) ? open.delete(id) : open.add(id); render();
+});
+$('#q').addEventListener('input', render);
+$('#hd').addEventListener('click', e => {
+  const b = e.target.closest('button[data-col]'); if(!b) return;
+  const k = b.dataset.col;
+  if(sort !== k){ sort = k; dir = 1; } else if(dir > 0){ dir = -1; } else { sort = 'base'; dir = 1; }
+  render();
+});
+const syncNota = () => { $('#nota').setAttribute('aria-pressed', String(!ko)); $('#nota').textContent = ko ? '원문 표기로 보기' : '한국식 표기로 보기'; };
+$('#nota').addEventListener('click', () => { ko = !ko; store.set('t8-notation', ko ? 'ko' : 'raw'); syncNota(); render(); });
+syncNota();
+
+async function loadChar(id){
+  cur = id; open.clear(); filt = ''; sort = 'base'; dir = 1; $('#q').value = '';
+  const ch = chars.find(c => c.id === id) || {id, en: id, ko: id};
+  $('#cname').textContent = enName(ch); $('#count').textContent = ch.ko;
+  $('#list').innerHTML = '<p class="empty">데이터를 불러오는 중…</p>';
+  try {
+    const r = await fetch('data/' + id + '.json'); if(!r.ok) throw new Error(r.status);
+    const data = await r.json(); if(cur !== id) return;
+    moves = data;
+  } catch(err){ $('#list').innerHTML = '<p class="empty">데이터를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.</p>'; return; }
+  render();
+}
+
+// 메인 화면: 기본 캐릭터는 알파벳 순, DLC는 시즌별 출시 순
+const ROSTER = [
+  ['기본 캐릭터', 'Base roster', null],
+  ['시즌 1', 'Season 1', ['eddy','lidia','heihachi','clive']],
+  ['시즌 2', 'Season 2', ['anna','fahkumram','armor-king','miary-zo']],
+  ['시즌 3', 'Season 3', ['kunimitsu','bob','roger-jr']],
+];
+const EN = {'jack-8':'Jack-8','roger-jr':'Roger Jr.','miary-zo':'Miary Zo','armor-king':'Armor King','devil-jin':'Devil Jin'};
+const enName = c => EN[c.id] || c.en;
+function renderHome(){
+  const dlc = new Set(ROSTER.flatMap(r => r[2] || []));
+  const byId = Object.fromEntries(chars.map(c => [c.id, c]));
+  const base = chars.filter(c => !dlc.has(c.id)).sort((a,b) => enName(a).localeCompare(enName(b)));
+  $('#homecount').textContent = `철권8 프레임표 · ${chars.length}명 · 기술 ${chars.reduce((a,c)=>a+c.n,0).toLocaleString('ko-KR')}개`;
+  $('#roster').innerHTML = ROSTER.map(([ko, en, ids]) => {
+    const list = ids ? ids.map(id => byId[id]).filter(Boolean) : base;
+    if(!list.length) return '';
+    return `<div class="tag">${esc(en)}<small>${esc(ko)}</small></div><div class="cgrid">` +
+      list.map(c => `<a class="cbtn" href="#${esc(c.id)}"><b>${esc(enName(c))}</b><span>${esc(c.ko)}</span></a>`).join('') + '</div>';
+  }).join('');
+}
+function route(){
+  const h = location.hash.slice(1);
+  const isChar = chars.some(c => c.id === h);
+  $('#home').hidden = isChar; $('#frames').hidden = !isChar;
+  document.body.dataset.view = isChar ? 'frames' : 'home';
+  if(isChar){ if(h !== cur) loadChar(h); }
+  else { cur = ''; window.scrollTo(0, 0); }
+}
+async function start(){
+  try { chars = await (await fetch('data/characters.json')).json(); }
+  catch(e){ document.body.insertAdjacentHTML('afterbegin', '<p class="empty">캐릭터 목록을 불러오지 못했습니다.</p>'); return; }
+  renderHome();
+  $('#back').addEventListener('click', () => { location.hash = ''; });
+  window.addEventListener('hashchange', () => { route(); window.scrollTo(0, 0); });
+  route();
+}
+start();
+if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
