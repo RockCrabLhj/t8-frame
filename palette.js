@@ -6,16 +6,14 @@ const KEYS=[
  ['포인트',[['accent','강조색'],['on-accent','강조 위 글자']]],
  ['프레임',[['plus','이득 (+)'],['punish','딱 (확정)'],['punish-ink','딱 글자']]],
  ['커맨드',[['btn-on','누른 버튼'],['btn-off','안 누른 버튼'],['dir-fill','방향키'],['dir-hold','꾹 누르기 안쪽']]]];
-const BASE={bg:'#101317','surface-1':'#161a1f','surface-2':'#1d2229','surface-3':'#272d35','surface-4':'#323943',ink:'#ece8e1','ink-2':'#bdb8af',soft:'#8b9099',accent:'#ece8e1','on-accent':'#101317',plus:'#62c98b',punish:'#f0524f','punish-ink':'#f47a77','btn-on':'#c8262c','btn-off':'#d9d5ce','dir-fill':'#ece8e1','dir-hold':'#101317'};
+const BASE={bg:'#101419','surface-1':'#181c21','surface-2':'#20252a','surface-3':'#2b3035','surface-4':'#373c42',ink:'#e7ecf0','ink-2':'#bfc5ca',soft:'#8d9399',accent:'#e7ecf0','on-accent':'#101419',plus:'#6fd087',punish:'#f05653','punish-ink':'#f4928a','btn-on':'#be222a','btn-off':'#cdd1d6','dir-fill':'#e7ecf0','dir-hold':'#101419'};
 const PRESETS=[
  ['기본',{}],
- ['옐로',{accent:'#e9b82b','on-accent':'#14110a'}],
- ['철권 레드',{accent:'#e8202f','on-accent':'#ffffff',bg:'#151314','surface-1':'#1e1b1c','surface-2':'#282425','surface-3':'#363132','surface-4':'#474041'}],
- ['블루',{accent:'#2fb8ff','on-accent':'#06121c',bg:'#0f1419','surface-1':'#161d24','surface-2':'#1e2730','surface-3':'#2a3642','surface-4':'#384756'}],
- ['퍼플',{accent:'#b07cff','on-accent':'#140a24',bg:'#141119','surface-1':'#1c1823','surface-2':'#25202e','surface-3':'#332c3f','surface-4':'#433a52'}],
- ['오렌지',{accent:'#ff8a1f','on-accent':'#1a0d00',bg:'#171513','surface-1':'#201d1a','surface-2':'#2a2622','surface-3':'#38332d','surface-4':'#4a433b'}],
- ['그린',{accent:'#3ee08f','on-accent':'#04160c',bg:'#121614','surface-1':'#1a1f1c','surface-2':'#222925','surface-3':'#2e3732','surface-4':'#3c4741'}],
- ['완전 블랙',{bg:'#000000','surface-1':'#0b0b0b','surface-2':'#141414','surface-3':'#222222','surface-4':'#333333'}],
+ ['앰버',{accent:'#d9a53a','on-accent':'#17120a'}],
+ ['버밀리언',{accent:'#e0603f','on-accent':'#140b08'}],
+ ['스틸 블루',{accent:'#8fb1cf','on-accent':'#0d1218'}],
+ ['세이지',{accent:'#a3c293','on-accent':'#0f140d'}],
+ ['웜 그레이',{bg:'#161412','surface-1':'#1e1b19','surface-2':'#26231f','surface-3':'#322e2a','surface-4':'#3f3a35',ink:'#efe9e1','ink-2':'#c9c1b6',soft:'#958c81',accent:'#efe9e1','on-accent':'#161412','dir-fill':'#efe9e1','dir-hold':'#161412'}],
  ['밝은 화면',{bg:'#f3f3f1','surface-1':'#ffffff','surface-2':'#e9e9e6','surface-3':'#dcdcd8','surface-4':'#cfcfca',ink:'#151515','ink-2':'#3a3a3a',soft:'#6a6a6a',accent:'#151515','on-accent':'#f3f3f1',plus:'#0f9a55',punish:'#d61f2c','punish-ink':'#c0121f','btn-off':'#bdbdbd','dir-fill':'#ffffff','dir-hold':'#151515'}]];
 let cur={},panel=null;
 const ready=f=>document.readyState==='loading'?document.addEventListener('DOMContentLoaded',f):f();
@@ -28,9 +26,9 @@ function apply(){
  R.style.setProperty('--punish-wash',rgba(v.punish,.16));
  R.style.setProperty('--faint',v.soft);R.style.setProperty('--line',v['surface-2']);
  const light=parseInt(v.bg.slice(1,3),16)>128;
- R.style.setProperty('--stripe',light?'rgb(0 0 0 / .03)':'rgb(255 255 255 / .02)');
- R.style.setProperty('--faint',light?v.soft:'#6c717a');
- R.style.setProperty('--btn-on-edge',light?'#7a0c15':'#4d0b0e');R.style.setProperty('--btn-off-edge',light?'#888':'#4a4f57');R.style.setProperty('--accent-wash',rgba(v.accent,.06));R.style.setProperty('--accent-tint',rgba(v.accent,.12));
+ R.style.setProperty('--stripe',light?'rgb(0 0 0 / .03)':'rgb(231 236 240 / .02)');
+ R.style.setProperty('--faint',light?v.soft:'#6c7278');
+ R.style.setProperty('--btn-on-edge',light?'#7a0c15':'#521615');R.style.setProperty('--btn-off-edge',light?'#888':'#50565c');R.style.setProperty('--accent-wash',rgba(v.accent,.06));R.style.setProperty('--accent-tint',rgba(v.accent,.12));
  st.set(cur);
  if(!panel)return;
  panel.querySelectorAll('input[type=color]').forEach(i=>i.value=v[i.dataset.k]);
