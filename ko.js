@@ -245,5 +245,37 @@ window.KO = (() => {
     return keys.some(v => (kq.pre ? v.pre[0] === kq.pre || (kq.pre === 'ss' && /^ss[lr]?$/.test(v.pre[0] || '')) : !v.pre.length) && kq.re.test(v.key));
   }
 
-  return { cmd, cmdHTML, frame, crush, note, lv: LV, moveKeys, query, match };
+  // 한국식 검색어(3AK, 66_RP, LK~RK …)를 아이콘으로 그린다 (입력기 미리보기용)
+  const KSET = { lp: [1], rp: [2], lk: [3], rk: [4], ap: [1, 2], wp: [1, 2], ak: [3, 4], wk: [3, 4], al: [1, 3], ar: [2, 4] };
+  const KSTANCE = [['일어서며', '일어서며'], ['앉아서', '앉아서'], ['히트중', '히트 중'], ['뒤돌아', '뒤돌아'], ['횡', '횡']];
+  function koHTML(q) {
+    let s = String(q || '').toLowerCase().replace(/\s+/g, ''), out = '';
+    for (const [w, l] of KSTANCE) if (s.startsWith(w)) { out += `<span class="kt">${l}</span>`; s = s.slice(w.length); break; }
+    s = s.replace(/\[([^\]]*)\]?/g, (m, inner) => (inner.match(/lp|rp|lk|rk|ap|wp|ak|wk|al|ar/g) || []).join('~'));
+    const toks = [...s.matchAll(/(lp|rp|lk|rk|ap|wp|ak|wk|al|ar)|([1-9n])|(_)|(~)|(\+)|([\s\S])/g)];
+    let i = 0;
+    const group = () => {               // LP+AK 처럼 +로 묶인 버튼 한 묶음
+      const set = [...KSET[toks[i][1]]]; i++;
+      while (toks[i]?.[5] && toks[i + 1]?.[1]) { set.push(...KSET[toks[i + 1][1]]); i += 2; }
+      if (toks[i]?.[3]) i++;
+      return [...new Set(set)].sort();
+    };
+    while (i < toks.length) {
+      const t = toks[i];
+      if (t[2]) { const hold = !!toks[i + 1]?.[3]; out += dirIcon(t[2], hold && t[2] !== 'n'); i += hold ? 2 : 1; continue; }
+      if (t[1]) {
+        const gs = [group()];
+        while (toks[i]?.[4] && toks[i + 1]?.[1]) { i++; gs.push(group()); }
+        out += gs.length > 1 ? `<span class="kseq">${gs.map(btnIcon).join('')}</span>` : btnIcon(gs[0]);
+        continue;
+      }
+      if (t[5]) out += '<span class="kc">+</span>';
+      else if (t[4]) out += '<span class="kc">~</span>';
+      else if (t[6]) out += `<span class="kt">${escH(t[6])}</span>`;
+      i++;
+    }
+    return out;
+  }
+
+  return { cmd, cmdHTML, frame, crush, note, lv: LV, moveKeys, query, match, koHTML, dirIcon, btnIcon };
 })();
