@@ -210,8 +210,10 @@ window.KO = (() => {
   ];
   const QTOK = /(lp|rp|lk|rk|ap|wp|ak|wk|al|ar)|([1-9n])|(_)|(~)|(\+)|(,)|([\s\S])/g;
   // 검색어가 한국식 표기면 { pre, re } 를, 아니면 null 을 돌려준다
+  // 한글 버튼 이름: 원=LP, 투=RP, 쓰리=LK, 포=RK (예: 3원투 → 3LPRP)
+  const hanBtn = q => q.replace(/쓰리/g, 'lk').replace(/원/g, 'lp').replace(/투/g, 'rp').replace(/포/g, 'rk');
   function query(q) {
-    q = String(q || '').toLowerCase().replace(/[\s·]+/g, '');
+    q = hanBtn(String(q || '').toLowerCase().replace(/[\s·]+/g, ''));
     let pre = null;
     for (const [re, k] of STANCE) { const m = q.match(re); if (m) { pre = k; q = q.slice(m[0].length); break; } }
     q = q.replace(/\[([^\]]*)\]?/g, (m, inner) => (inner.match(/lp|rp|lk|rk|ap|wp|ak|wk|al|ar/g) || []).join('~'));
@@ -248,7 +250,7 @@ window.KO = (() => {
   const KSET = { lp: [1], rp: [2], lk: [3], rk: [4], ap: [1, 2], wp: [1, 2], ak: [3, 4], wk: [3, 4], al: [1, 3], ar: [2, 4] };
   const KSTANCE = [['일어서며', '일어서며'], ['앉아서', '앉아서'], ['히트중', '히트 중'], ['뒤돌아', '뒤돌아'], ['횡', '횡']];
   function koHTML(q) {
-    let s = String(q || '').toLowerCase().replace(/\s+/g, ''), out = '';
+    let s = hanBtn(String(q || '').toLowerCase().replace(/\s+/g, '')), out = '';
     for (const [w, l] of KSTANCE) if (s.startsWith(w)) { out += `<span class="kt">${l}</span>`; s = s.slice(w.length); break; }
     s = s.replace(/\[([^\]]*)\]?/g, (m, inner) => (inner.match(/lp|rp|lk|rk|ap|wp|ak|wk|al|ar/g) || []).join('~'));
     const toks = [...s.matchAll(/(lp|rp|lk|rk|ap|wp|ak|wk|al|ar)|([1-9n])|(_)|(~)|(\+)|([\s\S])/g)];
