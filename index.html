@@ -169,7 +169,7 @@ footer a{color:inherit;text-underline-offset:2px}
 <div class="bar">
   <div class="wrap">
     <div class="row1">
-      <input id="q" type="search" placeholder="커맨드나 기술명으로 검색 (예: df+1)" autocomplete="off" aria-label="검색">
+      <input id="q" type="search" placeholder="커맨드나 기술명으로 검색 (예: 3AK, 66_RP)" autocomplete="off" aria-label="검색">
     </div>
     <div class="frow"><div class="chips" id="filters" aria-label="필터"></div><button id="nota" class="chip sort" aria-pressed="false" title="표기 방식 전환">원문 표기로 보기</button></div>
   </div>
@@ -267,7 +267,11 @@ function render(){
   }).join('');
   const q = $('#q').value.trim().toLowerCase().replace(/\s+/g,'');
   const fn = (FILTERS.find(f => f[0] === filt) || [,,() => true])[2];
-  let list = moves.filter(m => fn(m) && (!q || norm(m.cmd).includes(q) || norm(KO.cmd(m.cmd)).includes(q) || m.name.toLowerCase().includes(q) || (m.alt||'').toLowerCase().includes(q)));
+  const kq = q && KO.query(q);   // 한국식 표기(3AK, 66_RP, 일어서며RK …)면 커맨드 앞부분부터 맞춰 본다
+  const byName = m => m.name.toLowerCase().includes(q) || (m.alt||'').toLowerCase().includes(q);
+  let list = moves.filter(m => fn(m) && (!q || (kq
+    ? KO.match(m.cmd, kq, m._k || (m._k = KO.moveKeys(m.cmd))) || byName(m)
+    : norm(m.cmd).includes(q) || norm(KO.cmd(m.cmd)).includes(q) || byName(m))));
   const key = { st: m => startNum(m.st), blk: m => firstNum(m.blk), hit: m => firstNum(m.hit), dmg: m => totalDmg(m.dmg) || null }[sort];
   if(key) list = list.map((m,i)=>[m,i,key(m)]).sort((a,b) => {
     if(a[2] == null || b[2] == null) return (a[2] == null) - (b[2] == null) || a[1]-b[1];   // 값 없는 기술은 항상 맨 뒤
