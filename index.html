@@ -127,6 +127,7 @@ footer a{color:inherit;text-underline-offset:2px}
 
 /* 커맨드 아이콘 */
 .cmd .ki{width:1.5em;height:1.5em;vertical-align:-.42em;display:inline-block;margin-right:1px}
+img.badge{width:20px;height:20px;flex:none;border-radius:4px;-webkit-user-drag:none}
 img.ki{object-fit:contain;-webkit-user-drag:none;user-select:none}
 .kf{fill:var(--dir-fill);stroke:var(--dir-fill);stroke-width:1.5;stroke-linejoin:round}
 .kh{fill:var(--dir-hold);stroke:var(--dir-fill);stroke-width:1.5;stroke-linejoin:round}
@@ -229,7 +230,7 @@ img.ki{object-fit:contain;-webkit-user-drag:none;user-select:none}
   <div id="list"><p class="empty">데이터를 불러오는 중…</p></div>
 </main>
 <footer class="wrap">
-  흰 화살표는 방향, 별은 중립, 회색으로 채운 화살표는 방향 유지입니다. 4버튼 아이콘에서 흰 버튼이 누르는 버튼이고(왼쪽 LP, 위 RP, 아래 LK, 오른쪽 RK), [ ]는 연속 입력입니다. 커맨드 이미지 출처: <a href="https://github.com/ToonRaon/TekkenCommand">ToonRaon/TekkenCommand</a>. 프레임 뒤 a, d, c, g 같은 기호와 자세 약칭(NSS, LFS 등)은 원문 그대로 둡니다.<br>
+  흰 화살표는 방향, 별은 중립, 회색으로 채운 화살표는 방향 유지입니다. 4버튼 아이콘에서 흰 버튼이 누르는 버튼이고(왼쪽 LP, 위 RP, 아래 LK, 오른쪽 RK), [ ]는 연속 입력입니다. 초록 아이콘은 벽꽝(발코니 브레이크), 파란 아이콘은 히트 인게이저, 빨간 아이콘은 토네이도 기술입니다. 커맨드 이미지 출처: <a href="https://github.com/ToonRaon/TekkenCommand">ToonRaon/TekkenCommand</a>. 프레임 뒤 a, d, c, g 같은 기호와 자세 약칭(NSS, LFS 등)은 원문 그대로 둡니다.<br>
   프레임 데이터는 <a href="https://tekkendocs.com">tekkendocs.com</a>과 <a href="https://wavu.wiki">Wavu Wiki</a> 기여자들이 정리한 것이며, rbnorway.org에도 감사를 전합니다.<br>
   비공식 팬 제작 도구이며 게임 패치에 따라 값이 다를 수 있습니다. 행을 누르면 상세 정보가 열립니다.
 </footer>
@@ -249,6 +250,12 @@ const secName = s => SEC[s] || s;
 const firstNum = s => { const m = String(s||'').match(/[+-]?\d+/); return m ? parseInt(m[0],10) : null; };
 const startNum = s => { const m = String(s||'').match(/i?(\d+)/); return m ? parseInt(m[1],10) : null; };
 const has = (m, re) => re.test(m.notes.join(' ') + ' ' + m.crush + ' ' + m.hit + ' ' + m.ch);
+// 토네이도: 'Tornado Feint', 'after Tornado' 같은 설명은 빼고 실제로 토네이도가 붙는 기술만
+const isTornado = m => m.notes.some(n => /Instant Tornado|Tornado (launch|on )|^Tornado$/i.test(n.trim()));
+const isEngager = m => m.notes.some(n => /^Heat Engager$/i.test(n.trim()));
+const isWall = m => m.notes.some(n => /^Balcony Break/i.test(n.trim()));
+const badges = m => (isWall(m) ? '<img class="badge" src="img/wall.png" alt="벽꽝(발코니 브레이크)" title="벽꽝(발코니 브레이크)">' : '') + (isEngager(m) ? '<img class="badge" src="img/heat-engager.png" alt="히트 인게이저" title="히트 인게이저">' : '') +
+  (isTornado(m) ? '<img class="badge" src="img/tornado.png" alt="토네이도" title="토네이도">' : '');
 
 function levelChips(lv){
   if(!lv) return '';
@@ -291,7 +298,7 @@ const FILTERS = [
   ['heat','히트 관련', m => m.sec === 'Heat' || has(m, /Heat (Engager|Smash|Burst|Dash)/)],
   ['pc','파워크래시', m => /\bpc\d/.test(m.crush) || has(m, /Power crush/i)],
   ['homing','호밍', m => has(m, /Homing/)],
-  ['tornado','토네이도', m => has(m, /Tornado/)],
+  ['tornado','토네이도', isTornado],
   ['throw','잡기', m => m.sec === 'Throws' || /^t|^th/i.test(m.lv)],
 ];
 const COLS = [['st','발생'],['blk','가드'],['hit','히트']];
@@ -331,7 +338,7 @@ function render(){
   for(const m of list){
     const isOpen = open.has(m.id);
     html += `<div class="mv"><button aria-expanded="${isOpen}" data-id="${esc(m.id)}">
-      <span>${ko ? `<span class="cmd icons" title="${esc(KO.cmd(m.cmd))}">${KO.cmdHTML(m.cmd)}</span>` : `<span class="cmd">${esc(m.cmd)}</span>`}<span class="sub">${levelChips(m.lv)}${m.name ? `<span>${esc(m.name)}</span>` : ''}</span></span>
+      <span>${ko ? `<span class="cmd icons" title="${esc(KO.cmd(m.cmd))}">${KO.cmdHTML(m.cmd)}</span>` : `<span class="cmd">${esc(m.cmd)}</span>`}<span class="sub">${levelChips(m.lv)}${badges(m)}${m.name ? `<span>${esc(m.name)}</span>` : ''}</span></span>
       ${frameCell(m.st,'st')}${frameCell(m.blk,'blk')}${frameCell(m.hit,'hit')}</button>${isOpen ? detail(m) : ''}</div>`;
   }
   $('#list').innerHTML = html;
