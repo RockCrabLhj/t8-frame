@@ -150,6 +150,47 @@ footer a{color:inherit;text-underline-offset:2px}
 .palbtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .palbtn:active{background:var(--surface-4)}
 @media(hover:hover){.palbtn:hover{background:var(--surface-4)}}
+
+/* 커맨드 입력기 */
+.row1{grid-template-columns:minmax(0,1fr) auto}
+.padbtn{all:unset;box-sizing:border-box;cursor:pointer;width:46px;height:46px;display:grid;place-items:center;background:var(--surface-2);border-bottom:2px solid var(--surface-3);-webkit-tap-highlight-color:transparent}
+.padbtn .ki{width:28px;height:28px}
+.padbtn[aria-expanded=true]{background:var(--surface-4);border-bottom-color:var(--accent)}
+.padbtn:active{background:var(--surface-4)}
+@media(hover:hover){.padbtn:hover{background:var(--surface-3)}}
+.padbtn:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.pad{margin-top:8px;padding:10px;background:var(--surface-1);overscroll-behavior:contain;user-select:none;-webkit-user-select:none}
+.pad[hidden]{display:none}
+.pv{display:flex;align-items:center;gap:8px;min-height:36px;padding:0 4px 8px;border-bottom:1px solid var(--line);margin-bottom:10px}
+.pv .out{flex:1 1 auto;min-width:0;font:700 1rem/1.75 var(--font-body);overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+.pv .out::-webkit-scrollbar{display:none}
+.pv .out:empty::before{content:"방향과 버튼을 눌러 커맨드를 만드세요";color:var(--faint);font-weight:400;font-size:.875rem}
+.pv .ki{width:1.5em;height:1.5em;vertical-align:-.42em;display:inline-block;margin-right:1px}
+.pstance{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-bottom:10px}
+.pstance::-webkit-scrollbar{display:none}
+.pstance .chip{height:30px;padding:0 16px;font-size:.8125rem}
+.pkeys{display:grid;grid-template-columns:3fr 2fr 2fr;gap:12px;align-items:start}
+.pgrid{display:grid;gap:4px}
+.pgrid.d{grid-template-columns:repeat(3,1fr)}
+.pgrid.b{grid-template-columns:repeat(2,1fr)}
+.pk{all:unset;box-sizing:border-box;cursor:pointer;aspect-ratio:1;max-height:56px;display:grid;place-items:center;background:var(--surface-3);-webkit-tap-highlight-color:transparent;transition:background-color .08s ease-out}
+.pk .ki{width:70%;height:70%;max-width:34px;max-height:34px}
+.pk:active{background:var(--surface-4)}
+@media(hover:hover){.pk:hover{background:var(--surface-4)}}
+.pk:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.pcap{grid-column:1/-1;color:var(--soft);font-size:.6875rem;text-align:center;padding-top:2px}
+.pmods{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:10px}
+.pm{all:unset;box-sizing:border-box;cursor:pointer;height:40px;display:flex;align-items:center;justify-content:center;gap:4px;background:var(--surface-3);color:var(--ink);font:700 .8125rem var(--font-body);white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.pm b{font:700 1rem var(--font-body);color:var(--soft)}
+.pm .ki{width:20px;height:20px;flex:none}
+.pm svg.bs{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.pm[aria-pressed=true]{background:var(--accent);color:var(--on-accent)}
+.pm[aria-pressed=true] b{color:inherit}
+.pm:active{background:var(--surface-4)}
+@media(hover:hover){.pm:hover{background:var(--surface-4)}}
+.pm:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.pm.del{background:var(--surface-2);color:var(--ink-2)}
+@media(prefers-reduced-motion:reduce){.pk{transition:none}}
 </style>
 
 <section id="home" hidden>
@@ -170,6 +211,13 @@ footer a{color:inherit;text-underline-offset:2px}
   <div class="wrap">
     <div class="row1">
       <input id="q" type="search" placeholder="커맨드나 기술명으로 검색 (예: 3AK, 66_RP)" autocomplete="off" aria-label="검색">
+      <button class="padbtn" id="padbtn" aria-expanded="false" aria-controls="pad" aria-label="커맨드 입력기"></button>
+    </div>
+    <div class="pad" id="pad" hidden>
+      <div class="pv"><div class="out" id="pvout" aria-live="polite"></div></div>
+      <div class="pstance" id="pstance"></div>
+      <div class="pkeys" id="pkeys"></div>
+      <div class="pmods" id="pmods"></div>
     </div>
     <div class="frow"><div class="chips" id="filters" aria-label="필터"></div><button id="nota" class="chip sort" aria-pressed="false" title="표기 방식 전환">원문 표기로 보기</button></div>
   </div>
@@ -310,6 +358,53 @@ $('#hd').addEventListener('click', e => {
 const syncNota = () => { $('#nota').setAttribute('aria-pressed', String(!ko)); $('#nota').textContent = ko ? '원문 표기로 보기' : '한국식 표기로 보기'; };
 $('#nota').addEventListener('click', () => { ko = !ko; store.set('t8-notation', ko ? 'ko' : 'raw'); syncNota(); render(); });
 syncNota();
+
+// ── 커맨드 입력기: 누른 순서대로 한국식 표기(3AK, 66_RP, LK~RK …)를 검색창에 쌓는다 ──
+(() => {
+  const q = $('#q'), pad = $('#pad'), btn = $('#padbtn');
+  const STANCES = [['일어서며','일어서며'],['앉아서','앉아서'],['히트중','히트 중'],['뒤돌아','뒤돌아'],['횡','횡']];
+  const TOK = /(일어서며|앉아서|히트중|뒤돌아|횡|lp|rp|lk|rk|ap|ak|al|ar|[1-9n_~+,])$/i;
+  btn.innerHTML = KO.btnIcon([1,4]);
+  const pk = (v, icon, label) => `<button class="pk" data-v="${v}" aria-label="${label}">${icon}</button>`;
+  const DIRS = [7,8,9,4,'n',6,1,2,3];
+  $('#pkeys').innerHTML =
+    `<div class="pgrid d">${DIRS.map(n => pk(n, KO.dirIcon(String(n)), n === 'n' ? '중립' : '방향 ' + n)).join('')}</div>` +
+    `<div class="pgrid b">${[['LP',[1]],['RP',[2]],['LK',[3]],['RK',[4]]].map(([v,s]) => pk(v, KO.btnIcon(s), v)).join('')}<span class="pcap">버튼</span></div>` +
+    `<div class="pgrid b">${[['AP',[1,2]],['AK',[3,4]],['AL',[1,3]],['AR',[2,4]]].map(([v,s]) => pk(v, KO.btnIcon(s), v)).join('')}<span class="pcap">두 버튼</span></div>`;
+  $('#pstance').innerHTML = STANCES.map(([v,l]) => `<button class="chip" data-st="${v}" aria-pressed="false">${l}</button>`).join('');
+  $('#pmods').innerHTML =
+    `<button class="pm" data-m="_" aria-label="방향 유지(꾹)">${KO.dirIcon('6', true)}꾹</button>` +
+    `<button class="pm" data-m="+" aria-label="동시 입력"><b>+</b>동시</button>` +
+    `<button class="pm" data-m="~" aria-label="연속 입력"><b>~</b>연속</button>` +
+    `<button class="pm del" data-m="del" aria-label="한 칸 지우기"><svg class="bs" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h11v14H9l-6-7z"/><path d="M12.5 9.5l5 5M17.5 9.5l-5 5"/></svg></button>` +
+    `<button class="pm del" data-m="clr" aria-label="모두 지우기">지우기</button>`;
+  const stanceOf = v => STANCES.find(([w]) => v.startsWith(w));
+  function sync(){
+    const v = q.value.replace(/\s+/g,'');
+    $('#pvout').innerHTML = KO.query(v) ? KO.koHTML(v) : '';
+    const st = stanceOf(v);
+    pad.querySelectorAll('[data-st]').forEach(b => b.setAttribute('aria-pressed', String(!!st && st[0] === b.dataset.st)));
+  }
+  function set(v){ q.value = v; render(); sync(); }
+  pad.addEventListener('click', e => {
+    const b = e.target.closest('button'); if(!b) return;
+    let v = q.value.replace(/\s+/g,'');
+    if(!KO.query(v) && v) v = '';                       // 기술명 검색 중이었다면 새로 시작
+    if(b.dataset.v) set(v + b.dataset.v);
+    else if(b.dataset.st){
+      const st = stanceOf(v), rest = st ? v.slice(st[0].length) : v;
+      set((st && st[0] === b.dataset.st ? '' : b.dataset.st) + rest);
+    }
+    else if(b.dataset.m === 'del') set(v.replace(TOK, ''));
+    else if(b.dataset.m === 'clr') set('');
+    else if(b.dataset.m === '_') set(v.endsWith('_') ? v.slice(0,-1) : /[1-9a-z]$/i.test(v) ? v + '_' : v);
+    else if(/[a-z]$/i.test(v)) set(v + b.dataset.m);   // + 와 ~ 는 버튼 뒤에만
+  });
+  const show = on => { pad.hidden = !on; btn.setAttribute('aria-expanded', String(on)); store.set('t8-pad', on ? '1' : ''); if(on) { q.blur(); sync(); } };
+  btn.addEventListener('click', () => show(pad.hidden));
+  q.addEventListener('input', sync); addEventListener('hashchange', () => setTimeout(sync));
+  show(store.get('t8-pad') === '1');
+})();
 
 async function loadChar(id){
   cur = id; open.clear(); filt = ''; sort = 'base'; dir = 1; $('#q').value = '';
