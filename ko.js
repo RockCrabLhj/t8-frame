@@ -51,7 +51,7 @@ window.KO = (() => {
   const BTN_POS = { 1: [7, 7], 2: [17, 7], 3: [7, 17], 4: [17, 17] };
   const BTN_NAME = { 1: 'LP', 2: 'RP', 3: 'LK', 4: 'RK' };
   const cache = {};
-  // 아이콘 이미지: pmrazor/TekkenCommand (원본 ToonRaon/TekkenCommand)의 커맨드 이미지
+  // 아이콘 이미지 출처: ToonRaon/TekkenCommand
   // w1~w9 = 방향, b1~b9 = 방향 유지, n = 중립, c(1 + LP1·RP2·LK4·RK8 합) = 버튼 묶음
   const IMG = 'img/cmd/';
   function dirIcon(n, hold) {
