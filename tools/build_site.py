@@ -28,7 +28,7 @@ ver = h.hexdigest()[:10]
 open(os.path.join(site, 'sw.js'), 'w').write(f'''// 오프라인 캐시: 처음 열 때 전체 데이터를 저장하고, 이후엔 캐시를 먼저 보여 주며 뒤에서 새로 받아 둔다
 const CACHE = 't8-frame-{ver}';
 const FILES = {json.dumps(files)};
-self.addEventListener('install', e => {{ e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); }});
+self.addEventListener('install', e => {{ e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, {{ cache: 'reload' }})))).then(() => self.skipWaiting())); }});
 self.addEventListener('activate', e => {{ e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); }});
 self.addEventListener('fetch', e => {{
   if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
