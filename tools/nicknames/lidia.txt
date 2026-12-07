@@ -8,3 +8,18 @@ RK LK = 하이킥
 [ss] RK = 맑빢
 # 사용자 요청 (2026-12-07)
 id:Lidia-f,F+4,3 = 개추
+# 사용자 요청 2 (2026-12-07)
+id:Lidia-f,F+2 = 통발
+id:Lidia-b+3,4,1+2 = 무야호
+id:Lidia-d+1 = 기와
+id:Lidia-d+2 = 연깎
+id:Lidia-db+2 = 가젤
+id:Lidia-db+3 = 나락
+id:Lidia-db+4 = 퇴쇠, 퇴쇄
+id:Lidia-f,F+3 = 뻥발
+id:Lidia-df+2 = 기원권
+id:Lidia-f+3+4 = 말자세, 기마자세
+id:Lidia-HRS.4 = 자세 우종
+id:Lidia-b+3+4 = 고양이 자세, 묘족자세
+id:Lidia-HRS.F|Lidia-CAT.F = 늑대 자세
+id:Lidia-HAE.1+2 = 기절펀치
