@@ -20,3 +20,5 @@ LP+RK = 요시미츠 블레이드, 요블
 id:Yoshimitsu-hFC.df+4 = 오른이슬, 이슬
 8AP = 헬기 자세
 2AP = 지뢰인 자세
+# 사용자 요청 (2026-12-07)
+id:Yoshimitsu-b+1+2 = 납도
