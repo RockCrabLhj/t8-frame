@@ -1,0 +1,15 @@
+@lars
+LP RK = 원짠, 원포
+6RK LP RP LP = 신사단, 몸지랄
+6LP+RK = 라산고
+3RP = 신신라기원
+1LP LK = 로하이
+1RP LP = 라마찰
+1RP LK = 라마뻥발
+1RK = 후소퇴
+66RP = 라귀신권, 라스의 귀신권
+[ws] RP LP = 라스 이글 크로우
+[ws] LK = 발마신
+id:Lars-hFC.1+2 = 구두닦이, 구두닦
+[fc] 3RP = 라기원
+[sen] RK = 라슈돌

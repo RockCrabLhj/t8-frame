@@ -1,0 +1,20 @@
+@law
+LP RP RP RP = 원투투투
+LP RP RP AP = 원투투꽝
+LP RP LK = 원투니
+LK RK = 용칼
+LK = 하이킥
+RK 8LK = 드썸, 하이킥 썸머
+AK RK = 양발 슈날
+6AP = 해머, 꿀밤
+3LK = 개오줌
+2LP LK = 동전줍기
+2RP LK = 짠손써머, 짠썸
+1LK = 악마발
+1RK RK = 테썸
+9RK = 컷킥
+9AK = 우왕굳
+9n RK = 소점 컷킥
+[ws] LP RP = 기상원투, 이글크로우
+[ws] AK = 대썸
+[dss] RK = 드래곤 라이드, 슈날

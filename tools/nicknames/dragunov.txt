@@ -1,0 +1,23 @@
+@dragunov
+LP LK RP = 원쓰리훅
+3LP RK = 왼어퍼포
+3LK = 오리발, 프런트 킥
+2RP = 연깎
+1RP LP RP = 연살범
+1AK = 드체트
+4LP RP = 미니 굽팔
+4RP LP LK = 연클
+9RP = 드톰힐
+66RP = 러시안 훅
+66LK = 라이더킥, 부스트킥
+666RP = 어썰트
+214RP = 굽팔
+[ws] RP = 만원만
+[ws] AP = 드산고
+[fc] 3LP RK = 신연깎, 앉아연깎
+id:Dragunov-SNK.2 = 부엘
+id:Dragunov-SNK.4 = 우종
+6LP+RK = 교잡
+6RP+LK = 교잡
+9AK = 새우잡기
+[h] RP+LK = 뀨설트

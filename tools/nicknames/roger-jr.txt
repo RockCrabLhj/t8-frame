@@ -1,0 +1,14 @@
+@roger-jr
+RP LP = 투원
+6LK = 꼬리퀵훅, 퀵훅, 퀵꼬리
+6RK LK LK = 따라락
+3LP RP = 왼어퍼투
+3LP+RK = 뇌신권
+2RP = 악마손
+1RK LK RK LK RK = 발지랄
+7AK = 로톰힐
+id:Roger Jr.-uf+3 = 아따따뚜겐
+66RP = 오찌
+[bt] AK = 새우차기
+6AL = 우주비행사 자세, 백귀습, 캥귀습
+id:Roger Jr.-ROC.1+2 = 로자젤

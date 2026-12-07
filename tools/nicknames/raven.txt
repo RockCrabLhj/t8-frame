@@ -1,0 +1,20 @@
+@raven
+LP RP RK = 원투포
+RP LK = 투쓰리
+RP RK = 투포
+RK LP = 포원
+LK~RK = 채리엇, 백플립
+AP = 쌍장
+3RP LK = 어퍼, 오른 어퍼
+1RK = 레이븐 후소퇴
+4AP = 레이븐 단편
+66RP = 레이븐 통발
+66LK = 콥스, 무릎
+66RK = 뻥발
+[ws] AK = 왼짠발
+[fc] 3AK = 윈드밀
+[szn] AP = 오시아누스 피셔
+[bt] LP = 뒤자세 원포
+[bt] 6RK LP = 뒤자세 로하이
+[bt] 2RP = 동줍
+[bt] 66AK = 뒤자세 슬라이딩

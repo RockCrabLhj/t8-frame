@@ -1,0 +1,14 @@
+@leroy
+LP RP LP = 원투원
+LP RP RK = 원투포
+RP LP RP LP = 투원투원
+RP RP = 투투
+2LP RP RK = 짠투포
+2RP RK = 연깎, 동줍, 동전줍기
+2AP = 해머
+1LP AP = 퓨전
+9RK = 리로이 플힐
+9AK AP = 무한도전
+66RP RP = 리로이 용포
+236RP = 리질풍, 리로이 이질풍
+6RP+LK = 지팡이

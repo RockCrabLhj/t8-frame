@@ -1,0 +1,21 @@
+@jin
+LP RP = 원투
+LP RP LP = 원투윤회
+LP LK RK = 원짠퍽
+RP LP RK = 투원포
+id:Jin-2,1,4~4 = 투원포, 투원포포
+RP RK = 투포
+RK~LK = 파쇄축
+6RK = 뻥발
+3LP RK = 왼어퍼 포
+id:Jin-df+1,4~4 = 왼어퍼 포포
+2RP = 연깍
+2RK = 하돌
+2AK = 자운
+4LK = 뒷무릎
+9RP = 진 배꼬집기
+66RP = 통발
+66LK = 좌종
+[ws] RP = 추돌
+6AK = 전심
+4AK = 잔심
