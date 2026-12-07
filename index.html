@@ -80,6 +80,8 @@ input[type=search]::placeholder{color:var(--faint)}
 .chip{--cut:9px;flex:none;border:0;border-radius:0;background:var(--surface-3);color:var(--ink);font:700 0.84375rem var(--font-body);height:34px;padding:0 20px;cursor:pointer;white-space:nowrap;clip-path:polygon(var(--cut) 0,100% 0,calc(100% - var(--cut)) 100%,0 100%);transition:background-color .12s ease-out}
 .chip:active{background:var(--surface-4)}
 @media(hover:hover){.chip:hover{background:var(--surface-4)}}
+.chip.stc[aria-pressed=false]{color:var(--ink-2)}
+.chip:not(.stc)+.chip.stc{margin-left:10px}
 .chip[aria-pressed=true]{background:var(--accent);color:var(--on-accent)}
 .chip:focus-visible{outline:none;box-shadow:inset 0 -3px 0 var(--accent)}
 #nota{flex:none;margin-left:auto;background:var(--surface-2);color:var(--ink-2);font-size:0.78125rem}
@@ -303,6 +305,68 @@ const FILTERS = [
   ['tornado','토네이도', isTornado],
   ['throw','잡기', m => m.sec === 'Throws' || /^t|^th/i.test(m.lv)],
 ];
+// 캐릭터별 자세 탭: 데이터의 자세 구역(HRS (Horse Stance) 등)마다 탭 하나. 이름은 나무위키 표기 위주
+const STANCE_KO = {
+  'alisa': {DES:'디스트럭티브 폼', SBT:'부트', DBT:'듀얼 부트', BKP:'백업'},
+  'anna': {HAM:'해머 찬스', CJM:'카오스 저지먼트', TOM:'플레저 타임'},
+  'armor-king': {BT:'뒤돌아', CD:'비스트 스텝', BAD:'배드 재규어'},
+  'azucena': {LIB:'리베르타도르', BT:'뒤돌아'},
+  'bob': {CD:'유나이티드 스텝', BAL:'스피너 볼'},
+  'bryan': {SNE:'스네이크 아이즈', SLS:'슬리더 스텝', SWA:'스웨이'},
+  'claudio': {STB:'스타버스트'},
+  'clive': {GAR:'업드래프트', PHX:'피닉스 시프트', WOL:'바하무트 윙', ZAN:'참철검'},
+  'devil-jin': {WGS:'풍신 스텝', FLY:'비행', MCR:'모닝 크로우'},
+  'dragunov': {SNK:'스니크', PGR:'롤링 이스케이프'},
+  'eddy': {HSP:'바나네이라', RLX:'네가치바', MD:'만딩가'},
+  'fahkumram': {GRF:'가루다 포스', RAM:'라마 자세'},
+  'feng': {BT:'뒤돌아', CD:'잔영', STC:'운수', KNP:'허보'},
+  'heihachi': {CD:'풍신 스텝', RAI:'뇌신호법', FUJ:'풍신호법', WAR:'워리어 인스팅트'},
+  'hwoarang': {CD:'샤크 스텝', BT:'뒤돌아', RFF:'오른 자세', LFS:'왼 플라밍고', RFS:'오른 플라밍고'},
+  'jack-8': {GMH:'감마 하울', SIT:'싯 다운'},
+  'jin': {CD:'브레이킹 스텝', ZEN:'전심·잔심'},
+  'jun': {IZU:'이즈모', GEN:'환일', MIA:'미아레'},
+  'kazuya': {BT:'뒤돌아', 'Mist Step':'미스트 스텝', 'Wind God Step':'풍신 스텝', DVK:'데빌 폼'},
+  'king': {CD:'비스트 스텝', BT:'뒤돌아', JGS:'재규어 스텝', JGR:'재규어 스프린트'},
+  'kuma': {HBS:'헌팅', SIT:'베어 시트', ROL:'베어 롤'},
+  'kunimitsu': {BT:'뒤돌아', KAT:'화둔', SET:'찰나 달리기'},
+  'lars': {DEN:'다이나믹 엔트리', SEN:'사일런트 엔트리', LEN:'리미티드 엔트리'},
+  'law': {DSS:'차지 드래곤', BT:'뒤돌아'},
+  'lee': {HMS:'히트맨', MS:'미스트 스텝'},
+  'leo': {LTG:'라이트닝 글레어', KNK:'금계독립', BOK:'부보', CD:'진보'},
+  'leroy': {HRM:'독보', NMS:'님블 시프트'},
+  'lidia': {HRS:'기마서기 자세', CAT:'묘족 자세', WLF:'전호후랑 자세', HAE:'천상천하 자세'},
+  'lili': {DEW:'듀 글라이드', RAB:'래빗', BT:'뒤돌아'},
+  'miary-zo': {MOR:'모랭기 미루수', BAO:'바오밥 미히라', WAL:'트롬바'},
+  'nina': {CD:'장악 스텝', SWA:'스웨이'},
+  'panda': {SIT:'베어 시트', HBS:'헌팅', ROL:'베어 롤'},
+  'paul': {CS:'잠복 스텝', DPD:'딥 다이브', SWA:'부초'},
+  'raven': {CD:'섀도 스프린트', SZN:'소울 존', BT:'뒤돌아'},
+  'reina': {WGS:'풍신 스텝', SEN:'센타이', SSH:'잠신', UNS:'운족', WRA:'헤븐즈 래스', WDS:'윈드 스텝'},
+  'roger-jr': {BT:'뒤돌아', ROC:'로켓 스탠스', AST:'애스트로넛', BOB:'보빈 댄스'},
+  'shaheen': {SNK:'스텔스 스텝'},
+  'steve': {LWV:'위빙 레프트', RWV:'위빙 라이트', ALB:'퀵 턴', DCK:'더킹', EXD:'더킹 인', PAB:'피카부', SWY:'스웨잉', FLK:'플리커 자세', LNH:'라이언하트'},
+  'victor': {IAI:'이아이 포지션', PRF:'퍼퓨머'},
+  'xiaoyu': {BT:'뒤돌아', HYP:'파보', AOP:'봉황 자세'},
+  'yoshimitsu': {KIN:'금타 자세', MED:'무상 자세', FLE:'지뢰인 자세', IND:'만자앉기 자세', NSS:'무도의 극', DGF:'만잠자리 자세', BT:'뒤돌아'},
+  'zafina': {SCR:'스케어크로', TRT:'타란튤라', MNT:'맨티스', ORB:'아나테마'},
+};
+// 방향·히트·잡기 같은 일반 구역과 횡이동(SS)은 자세가 아니므로 뺀다
+const NOT_STANCE = /^(Heat|n|f|df|d|db|b|u|uf|ub|Motion [Ii]nput|Crouch|WS|FC|Others?|Throws|10 Strings?|SS|SS \(.*\)|While Down.*|=.*)$/;
+function stanceFilters(id, list){
+  const names = STANCE_KO[id] || {}, out = [], seen = new Set();
+  for (const m of list){
+    const s = m.sec;
+    if (seen.has(s) || NOT_STANCE.test(s)) continue;
+    seen.add(s);
+    const mm = s.match(/^([A-Z]{2,4}(?: or [A-Z]{2,4})?)(?: \((.*)\))?$/);
+    const codes = mm ? mm[1].split(' or ') : [];
+    const code = codes[codes.length - 1] || s;
+    const re = codes.length ? new RegExp('(^|[.,])(' + codes.join('|') + ')\\.') : null;
+    out.push(['st:' + s, names[code] || names[s] || code, m => m.sec === s || (re && re.test(m.cmd)), mm && mm[2] ? code + ' · ' + mm[2] : s]);
+  }
+  return out;
+}
+let stances = [];
 const COLS = [['st','발생'],['blk','가드'],['hit','히트']];
 
 let ko = store.get('t8-notation') !== 'raw';
@@ -311,20 +375,20 @@ const norm = s => String(s||'').toLowerCase().replace(/\s+/g,'');
 let chars = [], moves = [], cur = '', filt = '', sort = 'base', dir = 1, open = new Set();
 
 function chipRow(el, items, active, on){
-  el.innerHTML = items.map(([k,l]) => `<button class="chip${el.id==='sorts'?' sort':''}" data-k="${k}" aria-pressed="${k===active}">${esc(l)}</button>`).join('');
+  el.innerHTML = items.map(([k,l,,t]) => `<button class="chip${el.id==='sorts'?' sort':''}${k.startsWith('st:')?' stc':''}" data-k="${esc(k)}" aria-pressed="${k===active}"${t?` title="${esc(t)}"`:''}>${esc(l)}</button>`).join('');
   el.onclick = e => { const b = e.target.closest('button'); if(b) on(b.dataset.k); };
 }
 
 const totalDmg = s => String(s||'').split(',').reduce((a,x) => a + (parseInt(x,10)||0), 0);
 
 function render(){
-  chipRow($('#filters'), FILTERS, filt, k => { filt = filt === k ? '' : k; render(); });   // 다시 누르면 전체로
+  chipRow($('#filters'), FILTERS.concat(stances), filt, k => { filt = filt === k ? '' : k; render(); });   // 다시 누르면 전체로
   $('#hd').innerHTML = '<span>커맨드와 판정</span>' + COLS.map(([k,l]) => {
     const on = sort === k;
     return `<button data-col="${k}"${on ? ` aria-sort="${dir > 0 ? 'ascending' : 'descending'}"` : ''} title="${l} 기준 정렬">${on ? `<span class="ar">${dir > 0 ? '▲' : '▼'}</span>` : ''}${l}</button>`;
   }).join('');
   const q = $('#q').value.trim().toLowerCase().replace(/\s+/g,'');
-  const fn = (FILTERS.find(f => f[0] === filt) || [,,() => true])[2];
+  const fn = (FILTERS.concat(stances).find(f => f[0] === filt) || [,,() => true])[2];
   const kq = q && KO.query(q);   // 한국식 표기(3AK, 66_RP, 일어서며RK …)면 커맨드 앞부분, 그다음 중간 일부로 맞춰 본다
   const byNick = m => m.nick.some(n => norm(n).includes(q));   // 은어(초스카이, 붕권 …)
   const byName = m => byNick(m) || norm(m.name).includes(q) || norm(m.en||'').includes(q) || (m.alt||'').toLowerCase().includes(q);
@@ -438,7 +502,7 @@ async function loadChar(id){
     const nk = (await nicks)[id] || {};
     const kn = (await namesKo)[id] || {};
     data.forEach(m => { m.nick = nk[m.id] || []; m.en = m.name; m.name = kn[m.id] || m.name; });
-    moves = data;
+    moves = data; stances = stanceFilters(id, data);
   } catch(err){ $('#list').innerHTML = '<p class="empty">데이터를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.</p>'; return; }
   render();
 }
