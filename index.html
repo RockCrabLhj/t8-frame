@@ -327,7 +327,7 @@ function render(){
   const fn = (FILTERS.find(f => f[0] === filt) || [,,() => true])[2];
   const kq = q && KO.query(q);   // 한국식 표기(3AK, 66_RP, 일어서며RK …)면 커맨드 앞부분, 그다음 중간 일부로 맞춰 본다
   const byNick = m => m.nick.some(n => norm(n).includes(q));   // 은어(초스카이, 붕권 …)
-  const byName = m => byNick(m) || m.name.toLowerCase().includes(q) || (m.alt||'').toLowerCase().includes(q);
+  const byName = m => byNick(m) || norm(m.name).includes(q) || norm(m.en||'').includes(q) || (m.alt||'').toLowerCase().includes(q);
   // 커맨드는 한국식 표기로만 찾는다(df+1 같은 원문 표기는 검색하지 않음). 그 밖의 검색어는 기술명으로 찾는다
   const score = m => kq ? KO.match(m.cmd, kq, m._k || (m._k = KO.moveKeys(m.cmd))) : 0;
   let list = moves.filter(m => fn(m) && (!q || (m._s = score(m)) || byName(m)));
@@ -355,7 +355,7 @@ function render(){
 
 function detail(m){
   const F = ko ? KO.frame : x => x;
-  const rows = [['은어', m.nick.join(', ')],['판정', ko ? KO.lv(m.lv) : m.lv],['데미지', m.dmg],['발생', m.st],['가드 시', F(m.blk)],['히트 시', F(m.hit)],['카운터 히트', F(m.ch)],['회피 판정', ko ? KO.crush(m.crush) : m.crush],['회복', m.recv],['총 프레임', m.tot],['다른 입력', showCmd(m.alt)],['원문 커맨드', ko ? m.cmd : '']]
+  const rows = [['은어', m.nick.join(', ')],['영문명', m.en !== m.name ? m.en : ''],['판정', ko ? KO.lv(m.lv) : m.lv],['데미지', m.dmg],['발생', m.st],['가드 시', F(m.blk)],['히트 시', F(m.hit)],['카운터 히트', F(m.ch)],['회피 판정', ko ? KO.crush(m.crush) : m.crush],['회복', m.recv],['총 프레임', m.tot],['다른 입력', showCmd(m.alt)],['원문 커맨드', ko ? m.cmd : '']]
     .filter(r => r[1]).map(([k,v]) => `<div class="stat"><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('');
   const notes = m.notes.length ? '<ul class="notes">' + m.notes.map(n => `<li class="${n.startsWith('  ') ? 'in' : ''}">${esc(ko ? KO.note(n.trim()) : n.trim())}</li>`).join('') + '</ul>' : '<p class="none">비고 없음</p>';
   return `<div class="det"><dl class="stats">${rows}</dl><div>${notes}</div></div>`;
@@ -425,6 +425,8 @@ syncNota();
 
 // 은어 목록 (tools/nicknames/*.txt → tools/build_nicknames.js 로 만든다)
 const nicks = fetch('data/nicknames.json').then(r => r.ok ? r.json() : {}).catch(() => ({}));
+// 한글 기술명 (나무위키, tools/build_movenames.js 로 만든다). 없으면 영문명 그대로
+const namesKo = fetch('data/names_ko.json').then(r => r.ok ? r.json() : {}).catch(() => ({}));
 async function loadChar(id){
   cur = id; open.clear(); filt = ''; sort = 'base'; dir = 1; $('#q').value = '';
   const ch = chars.find(c => c.id === id) || {id, en: id, ko: id};
@@ -434,7 +436,8 @@ async function loadChar(id){
     const r = await fetch('data/' + id + '.json'); if(!r.ok) throw new Error(r.status);
     const data = await r.json(); if(cur !== id) return;
     const nk = (await nicks)[id] || {};
-    data.forEach(m => m.nick = nk[m.id] || []);
+    const kn = (await namesKo)[id] || {};
+    data.forEach(m => { m.nick = nk[m.id] || []; m.en = m.name; m.name = kn[m.id] || m.name; });
     moves = data;
   } catch(err){ $('#list').innerHTML = '<p class="empty">데이터를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.</p>'; return; }
   render();
