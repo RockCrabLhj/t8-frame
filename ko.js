@@ -234,11 +234,13 @@ window.KO = (() => {
     }
     flush();
     if (!any && !pre) return null;
-    return { pre, re: new RegExp('^' + re) };
+    return { pre, re: new RegExp('^' + re), sub: new RegExp(re) };
   }
   function match(cmd, kq, cache) {
     const keys = cache || moveKeys(cmd);
-    return keys.some(v => (kq.pre ? v.pre[0] === kq.pre || (kq.pre === 'ss' && /^ss[lr]?$/.test(v.pre[0] || '')) : !v.pre.length) && kq.re.test(v.key));
+    // 2 = 커맨드 앞부분부터 일치, 1 = 중간 일부 일치(예: LKRPLP → 214LKRPLP), 0 = 불일치
+    const ok = keys.filter(v => kq.pre ? v.pre[0] === kq.pre || (kq.pre === 'ss' && /^ss[lr]?$/.test(v.pre[0] || '')) : !v.pre.length);
+    return ok.some(v => kq.re.test(v.key)) ? 2 : (kq.pre ? ok : keys).some(v => kq.sub.test(v.key)) ? 1 : 0;   // 일부 일치는 자세(SWA. 등)로 시작하는 기술도 포함
   }
 
   // 한국식 검색어(3AK, 66_RP, LK~RK …)를 아이콘으로 그린다 (입력기 미리보기용)

@@ -146,6 +146,7 @@ img.ki{object-fit:contain;-webkit-user-drag:none;user-select:none}
 @media(prefers-reduced-motion:reduce){.cbtn,.chip{transition:none}}
 .hbar{display:flex;justify-content:flex-end;margin-top:-12px}
 .toprow{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.palbtn{display:none!important}   /* 색상 기능은 남겨 두고 버튼만 숨김 (살릴지 나중에 결정) */
 .palbtn{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 12px;background:var(--surface-3);color:var(--ink-2);font:700 0.8125rem var(--font-body);border-radius:0;-webkit-tap-highlight-color:transparent}
 .palbtn svg{width:18px;height:18px;fill:var(--accent)}
 .palbtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
@@ -322,10 +323,12 @@ function render(){
   }).join('');
   const q = $('#q').value.trim().toLowerCase().replace(/\s+/g,'');
   const fn = (FILTERS.find(f => f[0] === filt) || [,,() => true])[2];
-  const kq = q && KO.query(q);   // 한국식 표기(3AK, 66_RP, 일어서며RK …)면 커맨드 앞부분부터 맞춰 본다
+  const kq = q && KO.query(q);   // 한국식 표기(3AK, 66_RP, 일어서며RK …)면 커맨드 앞부분, 그다음 중간 일부로 맞춰 본다
   const byName = m => m.name.toLowerCase().includes(q) || (m.alt||'').toLowerCase().includes(q);
   // 커맨드는 한국식 표기로만 찾는다(df+1 같은 원문 표기는 검색하지 않음). 그 밖의 검색어는 기술명으로 찾는다
-  let list = moves.filter(m => fn(m) && (!q || (kq && KO.match(m.cmd, kq, m._k || (m._k = KO.moveKeys(m.cmd)))) || byName(m)));
+  const score = m => kq ? KO.match(m.cmd, kq, m._k || (m._k = KO.moveKeys(m.cmd))) : 0;
+  let list = moves.filter(m => fn(m) && (!q || (m._s = score(m)) || byName(m)));
+  if(kq) list = list.map((m,i) => [m,i]).sort((a,b) => (b[0]._s|0) - (a[0]._s|0) || a[1]-b[1]).map(x => x[0]);   // 앞부분 일치 → 일부 일치 → 기술명 순
   const key = { st: m => startNum(m.st), blk: m => firstNum(m.blk), hit: m => firstNum(m.hit), dmg: m => totalDmg(m.dmg) || null }[sort];
   if(key) list = list.map((m,i)=>[m,i,key(m)]).sort((a,b) => {
     if(a[2] == null || b[2] == null) return (a[2] == null) - (b[2] == null) || a[1]-b[1];   // 값 없는 기술은 항상 맨 뒤
