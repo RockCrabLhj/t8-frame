@@ -8,17 +8,18 @@ window.KO = (() => {
     'CH.': '카운터 ', 'OTG.': '누운 상대 ', 'FUFT.': '누워서(발 앞) ', 'FUFA.': '누워서(발 뒤) ', 'FDFT.': '엎드려(발 앞) ', 'FDFA.': '엎드려(발 뒤) ',
   };
   const WORD = { Left: '왼쪽', Right: '오른쪽', Back: '뒤', back: '뒤', Throw: '잡기', throw: '잡기', wall: '벽', Wall: '벽', to: '→', Tackle: '태클', Side: '옆', side: '옆', hold: '홀드', counterhit: '카운터', High: '상단', Low: '하단', wr: '달리며 ', ss: '횡 ' };
-  const TOKEN = /(qcf|qcb|hcf|hcb)(?![a-z])|(hFC\.|[A-Z][A-Za-z0-9]*\.|ws(?=[\d+(]))|(ub|uf|db|df|UB|UF|DB|DF|u|d|f|b|n|U|D|F|B|N)(?![a-zA-Z.])|(\d)|([A-Za-z]+)|(\s+)|([\s\S])/g;
+  const TOKEN = /(qcf|qcb|hcf|hcb|QCF|QCB|HCF|HCB)(?![a-zA-Z])|(hFC\.|[A-Z][A-Za-z0-9]*\.|ws(?=[\d+(]))|(ub|uf|db|df|UB|UF|DB|DF|u|d|f|b|n|U|D|F|B|N)(?![a-zA-Z.])|(\d)|([A-Za-z]+)|(\s+)|([\s\S])/g;
 
   const NUM = { f: '6', b: '4', u: '8', d: '2', df: '3', db: '1', uf: '9', ub: '7', n: 'n' };
   const MOTION_N = { qcf: ['2', '3', '6'], qcb: ['2', '1', '4'], hcf: ['4', '1', '2', '3', '6'], hcb: ['6', '3', '2', '1', '4'] };
   const ARROW = Object.fromEntries(Object.entries(DIR).map(([k, v]) => [NUM[k], v]));
 
   function lex(s) {
+    s = String(s).replace(/\bSWA\.(?=[udfbnUDFBN])/g, 'qcb,').replace(/\bSWA\./g, 'qcb+');   // 스웨이(SWA)는 214 화살표로
     s = s.replace(/During enemy wall stun/i, '상대 벽꽝 중');
     const toks = [];
     for (const m of s.matchAll(TOKEN)) {
-      if (m[1]) MOTION_N[m[1]].forEach(n => toks.push({ k: 'dir', n }));
+      if (m[1]) MOTION_N[m[1].toLowerCase()].forEach(n => toks.push({ k: 'dir', n }));
       else if (m[2]) toks.push({ k: 'pre', v: PREFIX[m[2]] ?? m[2].replace(/\.$/, ' ') });
       else if (m[3]) toks.push({ k: 'dir', n: NUM[m[3].toLowerCase()], hold: m[3] !== m[3].toLowerCase() && m[3] !== 'N' });
       else if (m[4]) toks.push({ k: 'btn', v: m[4] });
@@ -181,9 +182,9 @@ window.KO = (() => {
   const BIT = { 1: 1, 2: 2, 3: 4, 4: 8 };
   const KBTN = { lp: 1, rp: 2, lk: 4, rk: 8, ap: 3, wp: 3, ak: 12, wk: 12, al: 5, ar: 10 };
   const mch = m => String.fromCharCode(64 + m);
-  const MTOK = /(qcf|qcb|hcf|hcb)(?![a-z])|((?:[A-Za-z][A-Za-z0-9]*\.)+|(?:ws|ss[lr]?)(?=\d))|(ub|uf|db|df|u|d|f|b|n)(?![a-z])|([1-4])|(\*)|(~)|(\+)|([A-Za-z]+)|[\s\S]/gi;
+  const MTOK = /(qcf|qcb|hcf|hcb)(?![a-zA-Z])|((?:[A-Za-z][A-Za-z0-9]*\.)+|(?:ws|ss[lr]?)(?=\d))|(ub|uf|db|df|u|d|f|b|n)(?![a-z])|([1-4])|(\*)|(~)|(\+)|([A-Za-z]+)|[\s\S]/gi;
   function moveKeys(cmd) {
-    const s = String(cmd || '').replace(/&#58;/g, ':').replace(/​/g, '').replace(/\([^)]*\)\.?/g, '');
+    const s = String(cmd || '').replace(/\bSWA\.(?=[udfbnUDFBN])/g, 'qcb,').replace(/\bSWA\./g, 'qcb+').replace(/&#58;/g, ':').replace(/​/g, '').replace(/\([^)]*\)\.?/g, '');
     return s.split(/\s*\/\s*|_/).map(v => {
       v = v.trim();
       const pm = v.match(/^((?:[A-Za-z][A-Za-z0-9]*\.)+|(?:ws|ss[lr]?)(?=\d))/);
