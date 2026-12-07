@@ -39,3 +39,17 @@ id:Yoshimitsu-ub+1+3 = 구두룡섬
 id:Yoshimitsu-uf+3+4,1 = 동섬화
 id:Yoshimitsu-uf+3+4,1,4 = 은섬화
 id:Yoshimitsu-uf+3+4,1,4,1 = 금섬화
+# 사용자 요청 2 (2026-12-07)
+id:Yoshimitsu-ws1,2 = 귀계 만이권, 기상원투
+id:Yoshimitsu-ws2,1 = 기상어퍼, 예백도
+id:Yoshimitsu-KIN.3 = 금타 슬라
+id:Yoshimitsu-KIN.1+2 = 아수라참
+id:Yoshimitsu-KIN.d+1 = 이시가키, 금타하단
+id:Yoshimitsu-KIN.f+1|Yoshimitsu-KIN.f+1* = 여의전륜
+id:Yoshimitsu-KIN.f+2 = 암두
+id:Yoshimitsu-KIN.f+1+2 = 귀사, 금타앞양손
+id:Yoshimitsu-MED.1 = 무상 지절, 지절
+id:Yoshimitsu-FLE.2 = 잠수두엽
+id:Yoshimitsu-IND.1 = 천각 농차
+id:Yoshimitsu-IND.4 = 천각 이슬
+id:Yoshimitsu-IND.3+4 = 천각 송아지, 송아지
