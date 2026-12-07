@@ -1,7 +1,7 @@
 @kazuya
 LP LP RP = 섬광열권, 섬광, 원원투, 쨉쨉투
 3RP = 기원권
-3RK RK = 종가르기
+3RK RK = 대종
 6n23 = 풍신 스텝, 풍신스텝, 웨이브
 id:Kazuya-f,n,d,df+1 = 뇌신권
 id:Kazuya-f,n,d,df+2 = 풍신권, 풍신, 끌풍
@@ -11,7 +11,7 @@ id:Kazuya-f,n,d,DF+4 = 나락쓸기, 나락
 LP LP RP = 섬광열권, 섬광, 원원투, 쨉쨉투
 6n23 = 풍신 스텝, 풍신스텝, 웨이브
 id:Heihachi-f,n,d,df+1 = 뇌신권
-id:Heihachi-f,n,d,df#1 = 최속뇌신권, 초뇌신
+id:Heihachi-f,n,d,df#1 = 최속뇌신권, 청뇌신권, 청뇌
 id:Heihachi-f,n,d,df+2 = 풍신권, 풍신, 끌풍
 id:Heihachi-f,n,d,df#2 = 최속풍신권, 초풍, 초풍신권
 id:Heihachi-f,n,d,DF+4,4,4 = 나락쓸기, 나락

@@ -1,0 +1,21 @@
+@steve
+# 출처: 나무위키 스티브 기술 목록
+LP LP RP = 원원투
+LP RP LP RP = 원 투 쓰리 포
+RP LP = 투원
+AP = 소닉팡
+3LP = 왼어퍼
+3LP RP = 왼어퍼 투
+3RP = 기원권
+2LP = 천사손
+2RP LP RP = 모심기
+4LP RP = 퀵 훅 투
+9RP = 컷손
+1LK RP = 밟고쳐
+9LK RP = 점프 밟고쳐
+666RP = 공참손
+[ws] LP LP = 이글 상단, 신이글
+[ws] LP RP = 이글크로우
+[dck] 6RP = 이글 훅
+[pab] 9RP = 승룡권
+[swy] AP = 카베동

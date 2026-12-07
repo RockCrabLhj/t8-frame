@@ -1,0 +1,14 @@
+@zafina
+# 출처: 나무위키 자피나 기술 목록
+LP LK = 원쓰리
+LP RK = 원포
+RP LP LK = 투원쓰리
+RP RP AP = 투투양손
+AK = 허수아비 자세, 허수
+2AP = 거미 자세
+2AK = 사마귀 자세
+66LK LP = 좌종
+66AK = 낙지
+[scr] LP = 허수잽
+[scr] 4AP = 오징어
+[mnt] LP = 사마귀 잽
