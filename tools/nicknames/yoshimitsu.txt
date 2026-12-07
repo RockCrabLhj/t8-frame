@@ -22,3 +22,20 @@ id:Yoshimitsu-hFC.df+4 = 오른이슬, 이슬
 2AP = 지뢰인 자세
 # 사용자 요청 (2026-12-07)
 id:Yoshimitsu-b+1+2 = 납도
+# 사용자 요청 (2026-12-07)
+id:Yoshimitsu-1,1 = 원원
+id:Yoshimitsu-2,2 = 투투
+id:Yoshimitsu-2,1 = 투원
+id:Yoshimitsu-3,1|Yoshimitsu-3,2,1+2 = 진군
+id:Yoshimitsu-df+1,4 = 왼포
+id:Yoshimitsu-df+1,2,1 = 왼투원
+id:Yoshimitsu-ub+1+2 = 끼요옷
+id:Yoshimitsu-df+3,1 = 탄할, 탄할 가르기
+id:Yoshimitsu-d+2|Yoshimitsu-d+2,2 = 송곳
+id:Yoshimitsu-d+2,2,2 = 토송곳, 송송송
+id:Yoshimitsu-d+2,1 = 스송곳
+id:Yoshimitsu-b+2,1 = 봉마 외법섬
+id:Yoshimitsu-ub+1+3 = 구두룡섬
+id:Yoshimitsu-uf+3+4,1 = 동섬화
+id:Yoshimitsu-uf+3+4,1,4 = 은섬화
+id:Yoshimitsu-uf+3+4,1,4,1 = 금섬화
