@@ -179,5 +179,71 @@ window.KO = (() => {
     for (const [re, rep] of NOTES) if (re.test(s)) return s.replace(re, rep);
     return s;
   }
-  return { cmd, cmdHTML, frame, crush, note, lv: LV };
+
+  // ── 한국식 커맨드 표기 검색 ──
+  // 방향은 숫자패드(1~9, n), 꾹 누름은 '_', 버튼 묶음은 LP=1 RP=2 LK=4 RK=8 비트 합을 한 글자(A~O)로 만든다.
+  const BIT = { 1: 1, 2: 2, 3: 4, 4: 8 };
+  const KBTN = { lp: 1, rp: 2, lk: 4, rk: 8, ap: 3, wp: 3, ak: 12, wk: 12, al: 5, ar: 10 };
+  const mch = m => String.fromCharCode(64 + m);
+  const MTOK = /(qcf|qcb|hcf|hcb)(?![a-z])|((?:[A-Za-z][A-Za-z0-9]*\.)+|(?:ws|ss[lr]?)(?=\d))|(ub|uf|db|df|u|d|f|b|n)(?![a-z])|([1-4])|(\*)|(~)|(\+)|([A-Za-z]+)|[\s\S]/gi;
+  function moveKeys(cmd) {
+    const s = String(cmd || '').replace(/&#58;/g, ':').replace(/​/g, '').replace(/\([^)]*\)\.?/g, '');
+    return s.split(/\s*\/\s*|_/).map(v => {
+      v = v.trim();
+      const pm = v.match(/^((?:[A-Za-z][A-Za-z0-9]*\.)+|(?:ws|ss[lr]?)(?=\d))/);
+      const pre = pm ? pm[1].toLowerCase().split('.').filter(Boolean) : [];
+      let key = '', mask = 0, joinNext = false;
+      const flush = () => { if (mask) { key += mch(mask); mask = 0; } };
+      for (const m of v.slice(pm ? pm[1].length : 0).matchAll(MTOK)) {
+        if (m[1]) { flush(); key += MOTION_N[m[1].toLowerCase()].join(''); }
+        else if (m[3]) { flush(); const lo = m[3].toLowerCase(); key += NUM[lo] + (m[3] !== lo && lo !== 'n' ? '_' : ''); }
+        else if (m[4]) { if (!joinNext) flush(); mask |= BIT[m[4]]; }
+        else if (m[5]) { flush(); key += '_'; }
+        else if (m[6]) { flush(); key += '~'; }
+        joinNext = !!m[7] && mask > 0;   // '+' 바로 뒤 버튼은 동시 입력
+      }
+      flush();
+      return { pre, key };
+    });
+  }
+  const STANCE = [
+    [/^(일어서면서|일어서며|일어나며|ws)/, 'ws'], [/^(앉아서|앉은자세|앉은|앉아|fc\.?)/, 'fc'], [/^(히트중|히트|h\.)/, 'h'],
+    [/^(뒤돌아서|뒤돌아|백턴|bt\.?)/, 'bt'], [/^(왼횡보|왼쪽횡|왼횡)/, 'ssl'], [/^(오른횡보|오른쪽횡|오른횡)/, 'ssr'], [/^(횡이동|횡|ss\.?)/, 'ss'],
+    [/^(레이지|r\.)/, 'r'],
+  ];
+  const QTOK = /(lp|rp|lk|rk|ap|wp|ak|wk|al|ar)|([1-9n])|(_)|(~)|(\+)|(,)|([\s\S])/g;
+  // 검색어가 한국식 표기면 { pre, re } 를, 아니면 null 을 돌려준다
+  function query(q) {
+    q = String(q || '').toLowerCase().replace(/[\s·]+/g, '');
+    let pre = null;
+    for (const [re, k] of STANCE) { const m = q.match(re); if (m) { pre = k; q = q.slice(m[0].length); break; } }
+    q = q.replace(/\[([^\]]*)\]?/g, (m, inner) => (inner.match(/lp|rp|lk|rk|ap|wp|ak|wk|al|ar/g) || []).join('~'));
+    if (/[lraw]$/.test(q) && !/(lp|rp|lk|rk|ap|wp|ak|wk|al|ar)$/.test(q)) q = q.slice(0, -1);   // 입력 중인 버튼(LK의 L 등)은 잠시 무시
+    if (!q && !pre) return null;
+    let re = '', mask = 0, plus = false, any = false, last = '';
+    const flush = () => { if (mask) { re += mch(mask) + '_?'; last = 'b'; mask = 0; } };
+    for (const m of q.matchAll(QTOK)) {
+      if (m[7]) return null;                       // 한국식 표기에 없는 글자 → 일반 검색
+      any = true;
+      if (m[1]) { if (!plus) flush(); mask |= KBTN[m[1]]; plus = false; continue; }
+      if (m[5]) { plus = mask > 0; continue; }
+      plus = false;
+      if (m[2]) { flush(); re += m[2] + '_?'; last = 'd'; }
+      else if (m[3]) {
+        if (mask) { re += mch(mask) + '_'; mask = 0; }
+        else if (last === 'd') re = re.slice(0, -1);   // '6_' : 꾹 누름 필수
+        last = '_';
+      }
+      else if (m[4]) { flush(); re += '~'; last = '~'; }
+    }
+    flush();
+    if (!any && !pre) return null;
+    return { pre, re: new RegExp('^' + re) };
+  }
+  function match(cmd, kq, cache) {
+    const keys = cache || moveKeys(cmd);
+    return keys.some(v => (kq.pre ? v.pre[0] === kq.pre || (kq.pre === 'ss' && /^ss[lr]?$/.test(v.pre[0] || '')) : !v.pre.length) && kq.re.test(v.key));
+  }
+
+  return { cmd, cmdHTML, frame, crush, note, lv: LV, moveKeys, query, match };
 })();
