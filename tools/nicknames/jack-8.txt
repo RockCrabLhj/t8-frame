@@ -1,6 +1,7 @@
 @jack-8
 # 사용자 요청 (2026-12-07)
 id:Jack-8-1+4:df+1|Jack-8-hcf:df+1|Jack-8-GMH.f+1 = 초익스
+1AP = 윰보
 id:Jack-8-1+4,df+1|Jack-8-hcf,df+1 = 익스
 # 출처: 나무위키 잭-8 기술 목록
 LP = 원
