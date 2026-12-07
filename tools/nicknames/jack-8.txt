@@ -2,3 +2,21 @@
 # 사용자 요청 (2026-12-07)
 id:Jack-8-1+4:df+1|Jack-8-hcf:df+1|Jack-8-GMH.f+1 = 초익스
 id:Jack-8-1+4,df+1|Jack-8-hcf,df+1 = 익스
+# 출처: 나무위키 잭-8 기술 목록
+LP = 원
+LP LP = 원원, 원 슬레지
+RP LP = 투원
+RP LK = 투쓰리
+6LP RP RP = 잭살문
+6RP = 잭면장
+3AK = 잭산고
+3LP+RK = 메가톤, 손나락
+3RP+LK = 잭 붕권
+4LK RP RP = 신삼단, 잭 진군
+8AP = 만세
+9LP = 하늘총
+66RK = 잭 뻥발
+[ws] RP LP = 잭글 클로
+[fc] 1LP LP LP = 신 피머신건
+1RP+LK = 흙먹이기
+9AP = 성형수술

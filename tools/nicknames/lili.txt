@@ -1,0 +1,16 @@
+@lili
+RP LK = 투쓰리
+AP = 쌍장
+6AK LK RK = 딜클리
+3LK = 후킹 힐
+id:Lili-d+1,2 = 리리 로하이
+2LK = 악마발
+2AK = 캐논
+1AK = 프리지아
+8AK = 치쿠린 점프
+9LK = 컷킥
+66RP = 리리 통발
+66LK = 알로메
+66RK = 로데오
+id:Lili-DEW.3 = 와락
+id:Lili-DEW.3+4 = 크로와조네, 클와조네

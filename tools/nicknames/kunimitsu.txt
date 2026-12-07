@@ -1,0 +1,12 @@
+@kunimitsu
+# 출처: 나무위키 쿠니미츠 기술 목록
+LP LP = 원원
+LP LP LP = 원원원
+LP LP RP = 원원투
+LP RP RP = 원투투
+RP RP RP RP RP = 투투
+1RK = 쿠니 퇴쇄, 악마발
+66RP = 쿠신권, 승영종
+236AP = 무다데스
+666RP = 공참손
+[bt] RP = 퀵칼

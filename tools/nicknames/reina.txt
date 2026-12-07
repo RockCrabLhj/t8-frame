@@ -1,0 +1,16 @@
+@reina
+RP RP LP = 투투원
+RP RP RP LP = 투투투원, 투투투뇌신
+RP RP RP RP = 투투투투
+3LP LP = 왼어퍼원
+3LP RP = 왼어퍼투
+3RP = 어퍼, 오른 어퍼
+1RP = 빠세이
+1RK AP = 짠꽝
+66LK = 좌종
+666LK = 공참각
+[fc] 3RK = 발마신, 마신
+3LK = 풍신 스텝
+id:Reina-WGS.DF+3 = 무신각, 발초풍
+id:Reina-f,n,d,df#3 = 최속 무신각, 발초풍
+6n = 무족, 바람 걸음

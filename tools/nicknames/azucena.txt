@@ -1,0 +1,11 @@
+@azucena
+# 출처: 나무위키 아주세나 기술 목록
+LP LP = 원원
+RK LP = 포원
+AP = 퀵훅
+3LP RK LP = 왼어퍼포원
+3RP = 어퍼, 오른 어퍼
+3RK LP = 오리발
+4LK = 좌종
+666LK RP = 공참니, 꼬메데스토
+[lib] 2RK RK = 자세 나락

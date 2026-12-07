@@ -1,0 +1,18 @@
+@kazuya
+# 출처: 나무위키 카자마 카즈야 기술 목록
+LP RP RK LK = 원투포쓰리
+LK LP RK = 신삼단, 풍천지
+6RP = 앞오손, 심중
+6LK = 귀축
+3AK LP RP = 신몸지랄
+2AP = 염이권
+1LP RP = 쿠라에
+1RK = 퇴쇄
+4RP RK LP = 구삼단
+4LK LP RK LP | 4LK LP RK LK = 몸지랄
+4AP = 거미베기
+66LK = 좌종
+66RK = 뻥발
+[ws] LP RP = 더퍼
+[fc] 3AK = 안방, 시몬스철권, 푹신류
+[ws] RP = 마신권

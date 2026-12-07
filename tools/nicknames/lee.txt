@@ -1,0 +1,20 @@
+@lee
+LP RP RP LK = 원투쯔바이
+id:Lee-1,3 = 원애시드
+RP RP LK = 투쯔바이
+LK~LK = 하이킥
+RK 8LK = 리썸머, 리썸
+6RK LP = 뷰손
+6RK LK = 뷰팡
+3RP = 어퍼, 오른 어퍼
+2RP = 가젤, 리가젤
+2RK RK RK RK = 초딩심리, 초딩킥
+4RP RK LK = 슈하이, 슈하콤
+4LK LK = 로하이
+66RP = 리 마하펀치
+236RK = 블레이징
+44RK = 리 와구
+666LK RK = 갤크, 끼요옷, 리 차오랑 공참각
+[ws] LP RP = 스캔원투, 기상원투
+[ws] RP LK = 힐부
+[ws] LK LK = 기상인피, 인피니티
