@@ -102,6 +102,7 @@ input[type=search]::placeholder{color:var(--faint)}
 .cmd{font:700 1rem/1.3 var(--font-body);overflow-wrap:anywhere}
 .cmd.icons{line-height:1.75}
 .sub{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:3px;font-size:0.78125rem;color:var(--soft)}
+.nk{color:var(--ink);font-weight:700}
 .lv{display:inline-flex;gap:2px}
 .lv b{font:700 0.6875rem/1 var(--font-body);padding:3px 4px;background:var(--surface-3);color:var(--ink)}
 .lv b.l{background:var(--punish-wash);color:var(--punish-ink)}
@@ -211,7 +212,7 @@ img.ki{object-fit:contain;-webkit-user-drag:none;user-select:none}
 <div class="bar">
   <div class="wrap">
     <div class="row1">
-      <input id="q" type="search" placeholder="커맨드나 기술명으로 검색 (예: 3AK, 66_RP)" autocomplete="off" aria-label="검색">
+      <input id="q" type="search" placeholder="커맨드, 기술명, 은어로 검색 (예: 3AK, 초풍)" autocomplete="off" aria-label="검색">
       <button class="padbtn" id="padbtn" aria-expanded="false" aria-controls="pad" aria-label="커맨드 입력기"></button>
     </div>
     <div class="pad" id="pad" hidden>
@@ -230,6 +231,7 @@ img.ki{object-fit:contain;-webkit-user-drag:none;user-select:none}
 </main>
 <footer class="wrap">
   흰 화살표는 방향, 별은 중립, 회색으로 채운 화살표는 방향 유지입니다. 4버튼 아이콘에서 흰 버튼이 누르는 버튼이고(왼쪽 LP, 위 RP, 아래 LK, 오른쪽 RK), [ ]는 연속 입력입니다. 주황 아이콘은 바닥 파괴, 초록 아이콘은 벽꽝(월 스플랫·발코니 브레이크), 파란 아이콘은 히트 인게이저, 빨간 아이콘은 토네이도 기술입니다. 커맨드 이미지 출처: <a href="https://github.com/ToonRaon/TekkenCommand">ToonRaon/TekkenCommand</a>. 프레임 뒤 a, d, c, g 같은 기호와 자세 약칭(NSS, LFS 등)은 원문 그대로 둡니다.<br>
+  굵은 글씨 은어와 한글 기술명은 <a href="https://namu.wiki">나무위키</a> 캐릭터 기술 문서를 참고했습니다.<br>
   프레임 데이터는 <a href="https://tekkendocs.com">tekkendocs.com</a>과 <a href="https://wavu.wiki">Wavu Wiki</a> 기여자들이 정리한 것이며, rbnorway.org에도 감사를 전합니다.<br>
   비공식 팬 제작 도구이며 게임 패치에 따라 값이 다를 수 있습니다. 행을 누르면 상세 정보가 열립니다.
 </footer>
@@ -324,11 +326,16 @@ function render(){
   const q = $('#q').value.trim().toLowerCase().replace(/\s+/g,'');
   const fn = (FILTERS.find(f => f[0] === filt) || [,,() => true])[2];
   const kq = q && KO.query(q);   // 한국식 표기(3AK, 66_RP, 일어서며RK …)면 커맨드 앞부분, 그다음 중간 일부로 맞춰 본다
-  const byName = m => m.name.toLowerCase().includes(q) || (m.alt||'').toLowerCase().includes(q);
+  const byNick = m => m.nick.some(n => norm(n).includes(q));   // 은어(초스카이, 붕권 …)
+  const byName = m => byNick(m) || m.name.toLowerCase().includes(q) || (m.alt||'').toLowerCase().includes(q);
   // 커맨드는 한국식 표기로만 찾는다(df+1 같은 원문 표기는 검색하지 않음). 그 밖의 검색어는 기술명으로 찾는다
   const score = m => kq ? KO.match(m.cmd, kq, m._k || (m._k = KO.moveKeys(m.cmd))) : 0;
   let list = moves.filter(m => fn(m) && (!q || (m._s = score(m)) || byName(m)));
   if(kq) list = list.map((m,i) => [m,i]).sort((a,b) => (b[0]._s|0) - (a[0]._s|0) || a[1]-b[1]).map(x => x[0]);   // 앞부분 일치 → 일부 일치 → 기술명 순
+  else if(q){   // 은어가 똑같은 기술 → 은어 일부 일치 → 기술명 순
+    const rank = m => m.nick.some(n => norm(n) === q) ? 2 : byNick(m) ? 1 : 0;
+    list = list.map((m,i) => [m,i,rank(m)]).sort((a,b) => b[2]-a[2] || a[1]-b[1]).map(x => x[0]);
+  }
   const key = { st: m => startNum(m.st), blk: m => firstNum(m.blk), hit: m => firstNum(m.hit), dmg: m => totalDmg(m.dmg) || null }[sort];
   if(key) list = list.map((m,i)=>[m,i,key(m)]).sort((a,b) => {
     if(a[2] == null || b[2] == null) return (a[2] == null) - (b[2] == null) || a[1]-b[1];   // 값 없는 기술은 항상 맨 뒤
@@ -340,7 +347,7 @@ function render(){
   for(const m of list){
     const isOpen = open.has(m.id);
     html += `<div class="mv"><button aria-expanded="${isOpen}" data-id="${esc(m.id)}">
-      <span>${ko ? `<span class="cmd icons" title="${esc(KO.cmd(m.cmd))}">${KO.cmdHTML(m.cmd)}</span>` : `<span class="cmd">${esc(m.cmd)}</span>`}<span class="sub">${levelChips(m.lv)}${badges(m)}${m.name ? `<span>${esc(m.name)}</span>` : ''}</span></span>
+      <span>${ko ? `<span class="cmd icons" title="${esc(KO.cmd(m.cmd))}">${KO.cmdHTML(m.cmd)}</span>` : `<span class="cmd">${esc(m.cmd)}</span>`}<span class="sub">${levelChips(m.lv)}${badges(m)}${m.nick.length ? `<span class="nk">${esc(m.nick.slice(0,3).join(' · '))}</span>` : ''}${m.name ? `<span>${esc(m.name)}</span>` : ''}</span></span>
       ${frameCell(m.st,'st')}${frameCell(m.blk,'blk')}${frameCell(m.hit,'hit')}</button>${isOpen ? detail(m) : ''}</div>`;
   }
   $('#list').innerHTML = html;
@@ -348,7 +355,7 @@ function render(){
 
 function detail(m){
   const F = ko ? KO.frame : x => x;
-  const rows = [['판정', ko ? KO.lv(m.lv) : m.lv],['데미지', m.dmg],['발생', m.st],['가드 시', F(m.blk)],['히트 시', F(m.hit)],['카운터 히트', F(m.ch)],['회피 판정', ko ? KO.crush(m.crush) : m.crush],['회복', m.recv],['총 프레임', m.tot],['다른 입력', showCmd(m.alt)],['원문 커맨드', ko ? m.cmd : '']]
+  const rows = [['은어', m.nick.join(', ')],['판정', ko ? KO.lv(m.lv) : m.lv],['데미지', m.dmg],['발생', m.st],['가드 시', F(m.blk)],['히트 시', F(m.hit)],['카운터 히트', F(m.ch)],['회피 판정', ko ? KO.crush(m.crush) : m.crush],['회복', m.recv],['총 프레임', m.tot],['다른 입력', showCmd(m.alt)],['원문 커맨드', ko ? m.cmd : '']]
     .filter(r => r[1]).map(([k,v]) => `<div class="stat"><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('');
   const notes = m.notes.length ? '<ul class="notes">' + m.notes.map(n => `<li class="${n.startsWith('  ') ? 'in' : ''}">${esc(ko ? KO.note(n.trim()) : n.trim())}</li>`).join('') + '</ul>' : '<p class="none">비고 없음</p>';
   return `<div class="det"><dl class="stats">${rows}</dl><div>${notes}</div></div>`;
@@ -416,6 +423,8 @@ syncNota();
   show(store.get('t8-pad') === '1');
 })();
 
+// 은어 목록 (tools/nicknames/*.txt → tools/build_nicknames.js 로 만든다)
+const nicks = fetch('data/nicknames.json').then(r => r.ok ? r.json() : {}).catch(() => ({}));
 async function loadChar(id){
   cur = id; open.clear(); filt = ''; sort = 'base'; dir = 1; $('#q').value = '';
   const ch = chars.find(c => c.id === id) || {id, en: id, ko: id};
@@ -424,6 +433,8 @@ async function loadChar(id){
   try {
     const r = await fetch('data/' + id + '.json'); if(!r.ok) throw new Error(r.status);
     const data = await r.json(); if(cur !== id) return;
+    const nk = (await nicks)[id] || {};
+    data.forEach(m => m.nick = nk[m.id] || []);
     moves = data;
   } catch(err){ $('#list').innerHTML = '<p class="empty">데이터를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.</p>'; return; }
   render();
