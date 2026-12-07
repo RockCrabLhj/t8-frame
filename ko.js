@@ -51,25 +51,21 @@ window.KO = (() => {
   const BTN_POS = { 1: [7, 7], 2: [17, 7], 3: [7, 17], 4: [17, 17] };
   const BTN_NAME = { 1: 'LP', 2: 'RP', 3: 'LK', 4: 'RK' };
   const cache = {};
+  // 아이콘 이미지 출처: ToonRaon/TekkenCommand
+  // w1~w9 = 방향, b1~b9 = 방향 유지, n = 중립, c(1 + LP1·RP2·LK4·RK8 합) = 버튼 묶음
+  const IMG = 'img/cmd/';
   function dirIcon(n, hold) {
     const key = 'd' + n + (hold ? 'h' : '');
     if (cache[key]) return cache[key];
-    let body;
-    if (n === 'n') {
-      body = `<path d="M12 2.6l2.7 5.9 6.4.7-4.8 4.3 1.4 6.3L12 16.6l-5.7 3.2 1.4-6.3-4.8-4.3 6.4-.7z" class="kf"/>`;
-    } else {
-      const a = ANG[n];
-      body = `<path transform="rotate(${a} 12 12)" d="M2.6 8.4h9V3.2l9.6 8.8-9.6 8.8v-5.2h-9z" class="${hold ? 'kh' : 'kf'}"/>` +
-        '';
-    }
+    const file = n === 'n' ? 'n' : (hold ? 'b' : 'w') + n;
     const label = (n === 'n' ? '중립' : n) + (hold ? ' 유지' : '');
-    return cache[key] = `<svg class="ki" viewBox="0 0 24 24" role="img" aria-label="${label}">${body}</svg>`;
+    return cache[key] = `<img class="ki" src="${IMG}${file}.png" alt="${label}" draggable="false">`;
   }
   function btnIcon(set) {
     const key = 'b' + set.join('');
     if (cache[key]) return cache[key];
-    const c = [1, 2, 3, 4].map(b => `<circle cx="${BTN_POS[b][0]}" cy="${BTN_POS[b][1]}" r="4.4" class="${set.includes(b) ? 'kp' : 'ko'}"/>`).join('');
-    return cache[key] = `<svg class="ki kb" viewBox="0 0 24 24" role="img" aria-label="${set.map(b => BTN_NAME[b]).join('+')}">${c}</svg>`;
+    const bits = [...new Set(set)].reduce((a, b) => a | (1 << (b - 1)), 0);
+    return cache[key] = `<img class="ki kb" src="${IMG}c${bits + 1}.png" alt="${set.map(b => BTN_NAME[b]).join('+')}" draggable="false">`;
   }
   const escH = v => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
