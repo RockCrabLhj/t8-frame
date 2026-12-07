@@ -53,3 +53,4 @@ id:Yoshimitsu-FLE.2 = 잠수두엽
 id:Yoshimitsu-IND.1 = 천각 농차
 id:Yoshimitsu-IND.4 = 천각 이슬
 id:Yoshimitsu-IND.3+4 = 천각 송아지, 송아지
+id:Yoshimitsu-b,B+1+4 = 일섬
