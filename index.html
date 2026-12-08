@@ -540,6 +540,15 @@ async function start(){
   catch(e){ document.body.insertAdjacentHTML('afterbegin', '<p class="empty">캐릭터 목록을 불러오지 못했습니다.</p>'); return; }
   renderHome();
   $('#back').addEventListener('click', () => { location.hash = ''; });
+  // 키보드 Esc: 색상 창이 열려 있으면 그것만 닫고, 검색창에 글자가 있으면 지우고, 아니면 캐릭터 목록으로
+  window.addEventListener('keydown', e => {
+    if(e.key !== 'Escape' || e.isComposing || document.body.dataset.view !== 'frames') return;
+    const pal = document.getElementById('pal');
+    if(pal && !pal.hidden) return;
+    const q = $('#q');
+    if(document.activeElement === q && q.value){ q.value = ''; q.dispatchEvent(new Event('input', { bubbles: true })); return; }
+    location.hash = '';
+  }, true);
   window.addEventListener('hashchange', () => { route(); window.scrollTo(0, 0); });
   route();
 }
