@@ -14,13 +14,20 @@ window.KO = (() => {
   const MOTION_N = { qcf: ['2', '3', '6'], qcb: ['2', '1', '4'], hcf: ['4', '1', '2', '3', '6'], hcb: ['6', '3', '2', '1', '4'] };
   const ARROW = Object.fromEntries(Object.entries(DIR).map(([k, v]) => [NUM[k], v]));
 
+  // 지금 보고 있는 캐릭터의 자세 약어 → 한글 이름 (index.html 의 STANCE_KO)
+  let ST = {};
+  const setStances = m => { ST = m || {}; };
   function lex(s) {
     s = String(s).replace(/\bSWA\.(?=[udfbnUDFBN])/g, 'qcb,').replace(/\bSWA\./g, 'qcb+');   // 스웨이(SWA)는 214 화살표로
     s = s.replace(/During enemy wall stun/i, '상대 벽꽝 중');
     const toks = [];
     for (const m of s.matchAll(TOKEN)) {
       if (m[1]) MOTION_N[m[1].toLowerCase()].forEach(n => toks.push({ k: 'dir', n }));
-      else if (m[2]) toks.push({ k: 'pre', v: PREFIX[m[2]] ?? m[2].replace(/\.$/, ' ') });
+      else if (m[2]) {
+        const code = m[2].replace(/\.$/, '');
+        if (PREFIX[m[2]] == null && ST[code]) toks.push({ k: 'pre', v: ST[code] + ' ', st: code });   // 캐릭터 자세(LFS → 왼 플라밍고)
+        else toks.push({ k: 'pre', v: PREFIX[m[2]] ?? m[2].replace(/\.$/, ' ') });
+      }
       else if (m[3]) toks.push({ k: 'dir', n: NUM[m[3].toLowerCase()], hold: m[3] !== m[3].toLowerCase() && m[3] !== 'N' });
       else if (m[4]) toks.push({ k: 'btn', v: m[4] });
       else if (m[5]) toks.push({ k: 'word', v: WORD[m[5]] ?? m[5] });
@@ -91,6 +98,7 @@ window.KO = (() => {
       }
       if (t.k === 'sym' && t.v === ',') out += '<span class="kc">,</span>';
       else if (t.k === 'sym' && t.v === '+') out += '<span class="kc">+</span>';
+      else if (t.st) out += `<span class="kst" title="${escH(t.st)}">${escH(t.v.trim())}</span>`;
       else out += `<span class="kt">${escH(t.v)}</span>`;
       i++;
     }
@@ -278,5 +286,5 @@ window.KO = (() => {
     return out;
   }
 
-  return { cmd, cmdHTML, frame, crush, note, lv: LV, moveKeys, query, match, koHTML, dirIcon, btnIcon };
+  return { setStances, cmd, cmdHTML, frame, crush, note, lv: LV, moveKeys, query, match, koHTML, dirIcon, btnIcon };
 })();
