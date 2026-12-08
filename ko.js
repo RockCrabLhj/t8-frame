@@ -154,7 +154,7 @@ window.KO = (() => {
     [/^Throw break:? (.+)$/, '잡기 풀기: $1'],
     [/^(\d+)-hit combo string$/, '$1연타 콤보'],
     [/^Heat Dash (.+)$/, (m, v) => '히트 대시 ' + frame(v)],
-    [/^([+-]\d+)c on crouching hit$/, '앉은 상대 히트 시 $1'],
+    [/^([+-]\d+)c on crouching hit$/, "앉은 상대 히트 시 $1c"],
     [/^Recovers (\d+)\s*[fF] faster on hit( or block)?(.*)$/, (m, n, b, r) => `${b ? '히트·가드' : '히트'} 시 ${n}F 빨리 회복${r}`],
     [new RegExp(`^Whiffs vs (.+) from ${ORD} block$`), (m, v, n) => `${n}타 가드 후 ${v}로 피할 수 있음`],
     [/^Has good (left|right) sidestep tracking$/, (m, d) => `${d === 'left' ? '왼횡' : '오른횡'} 추적 좋음`],

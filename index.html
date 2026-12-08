@@ -244,6 +244,7 @@ img.ki{object-fit:contain;-webkit-user-drag:none;user-select:none}
 </div>
 
 <script src="ko.js"></script>
+<script src="notes-ko.js"></script>
 <script>
 {
 const $ = s => document.querySelector(s);
@@ -542,7 +543,7 @@ function route(){
   else { cur = ''; window.scrollTo(0, 0); }
 }
 async function start(){
-  try { chars = await (await fetch('data/characters.json')).json(); }
+  try { chars = await (await fetch('data/characters.json')).json(); KO.setChars?.(chars); }
   catch(e){ document.body.insertAdjacentHTML('afterbegin', '<p class="empty">캐릭터 목록을 불러오지 못했습니다.</p>'); return; }
   renderHome();
   $('#back').addEventListener('click', () => { location.hash = ''; });
