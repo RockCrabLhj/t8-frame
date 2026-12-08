@@ -81,7 +81,9 @@ input[type=search]::placeholder{color:var(--faint)}
 .chip:active{background:var(--surface-4)}
 @media(hover:hover){.chip:hover{background:var(--surface-4)}}
 .chip.stc[aria-pressed=false]{color:var(--ink-2)}
-.chip:not(.stc)+.chip.stc{margin-left:10px}
+.stances[hidden]{display:none}
+.stances{flex-wrap:wrap;overflow:visible;padding-top:6px;gap:4px 4px}
+.stances .chip{height:30px;padding:0 16px;font-size:.8125rem}
 .chip[aria-pressed=true]{background:var(--accent);color:var(--on-accent)}
 .chip:focus-visible{outline:none;box-shadow:inset 0 -3px 0 var(--accent)}
 #nota{flex:none;margin-left:auto;background:var(--surface-2);color:var(--ink-2);font-size:0.78125rem}
@@ -224,6 +226,7 @@ img.ki{object-fit:contain;-webkit-user-drag:none;user-select:none}
       <div class="pmods" id="pmods"></div>
     </div>
     <div class="frow"><div class="chips" id="filters" aria-label="필터"></div><button id="nota" class="chip sort" aria-pressed="false" title="표기 방식 전환">원문 표기로 보기</button></div>
+    <div class="chips stances" id="stances" aria-label="자세" hidden></div>
   </div>
 </div>
 <main class="wrap">
@@ -382,7 +385,9 @@ function chipRow(el, items, active, on){
 const totalDmg = s => String(s||'').split(',').reduce((a,x) => a + (parseInt(x,10)||0), 0);
 
 function render(){
-  chipRow($('#filters'), FILTERS.concat(stances), filt, k => { filt = filt === k ? '' : k; render(); });   // 다시 누르면 전체로
+  chipRow($('#filters'), FILTERS, filt, k => { filt = filt === k ? '' : k; render(); });   // 다시 누르면 전체로
+  const se = $('#stances'); se.hidden = !stances.length;   // 자세 탭은 따로 한 줄, 많으면 줄바꿈
+  chipRow(se, stances, filt, k => { filt = filt === k ? '' : k; render(); });   // 다시 누르면 전체로
   $('#hd').innerHTML = '<span>커맨드와 판정</span>' + COLS.map(([k,l]) => {
     const on = sort === k;
     return `<button data-col="${k}"${on ? ` aria-sort="${dir > 0 ? 'ascending' : 'descending'}"` : ''} title="${l} 기준 정렬">${on ? `<span class="ar">${dir > 0 ? '▲' : '▼'}</span>` : ''}${l}</button>`;
