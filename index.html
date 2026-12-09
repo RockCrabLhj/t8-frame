@@ -142,6 +142,7 @@ img.ki{object-fit:contain;-webkit-user-drag:none;user-select:none}
 .kseq::after{content:"]";font-weight:700}
 .kc{color:var(--soft);margin:0 2px 0 0}
 .kt{font:700 .82em var(--font-body);margin-right:3px}
+.kj{display:inline-flex;align-items:center;height:1.45em;padding:0 .45em;margin:0 4px 0 1px;border-radius:3px;background:var(--accent-tint);color:var(--accent);font:700 .7em var(--font-body);letter-spacing:.02em;vertical-align:.12em;white-space:nowrap}
 .kst{display:inline-flex;align-items:center;height:1.55em;padding:0 .7em;margin-right:5px;border-radius:999px;background:var(--surface-4);color:var(--ink);font:700 .78em var(--font-body);white-space:nowrap}
 
 @media(max-width:600px){
@@ -236,7 +237,7 @@ img.ki{object-fit:contain;-webkit-user-drag:none;user-select:none}
   <div id="list"><p class="empty">데이터를 불러오는 중…</p></div>
 </main>
 <footer class="wrap">
-  흰 화살표는 방향, 별은 중립, 회색으로 채운 화살표는 방향 유지입니다. 4버튼 아이콘에서 흰 버튼이 누르는 버튼이고(왼쪽 LP, 위 RP, 아래 LK, 오른쪽 RK), [ ]는 연속 입력입니다. 주황 아이콘은 바닥 파괴, 초록 아이콘은 벽꽝(월 스플랫·발코니 브레이크), 파란 아이콘은 히트 인게이저, 빨간 아이콘은 토네이도 기술입니다. 커맨드 이미지 출처: <a href="https://github.com/ToonRaon/TekkenCommand">ToonRaon/TekkenCommand</a>. 프레임 뒤 a, d, c, g 같은 기호는 원문 그대로 둡니다. 자세 약칭(LFS 등)은 둥근 칸에 한글 이름으로 보여 주고, 원문 표기로 보기를 누르면 약칭 그대로 나옵니다.<br>
+  흰 화살표는 방향, 별은 중립, 회색으로 채운 화살표는 방향 유지입니다. 4버튼 아이콘에서 흰 버튼이 누르는 버튼이고(왼쪽 LP, 위 RP, 아래 LK, 오른쪽 RK), [ ]는 연속 입력, [ ]는 연속 입력입니다.lsquo;저스트[ ]는 연속 입력입니다.rsquo;는 앞 입력에 정확한 타이밍으로 이어 넣는 입력, [ ]는 연속 입력입니다.lsquo;동시[ ]는 연속 입력입니다.rsquo;는 같은 프레임에 함께 누르는 입력입니다. 주황 아이콘은 바닥 파괴, 초록 아이콘은 벽꽝(월 스플랫·발코니 브레이크), 파란 아이콘은 히트 인게이저, 빨간 아이콘은 토네이도 기술입니다. 커맨드 이미지 출처: <a href="https://github.com/ToonRaon/TekkenCommand">ToonRaon/TekkenCommand</a>. 프레임 뒤 a, d, c, g 같은 기호는 원문 그대로 둡니다. 자세 약칭(LFS 등)은 둥근 칸에 한글 이름으로 보여 주고, 원문 표기로 보기를 누르면 약칭 그대로 나옵니다.<br>
   굵은 글씨 은어와 한글 기술명은 <a href="https://namu.wiki">나무위키</a> 캐릭터 기술 문서를 참고했습니다.<br>
   프레임 데이터는 <a href="https://tekkendocs.com">tekkendocs.com</a>과 <a href="https://wavu.wiki">Wavu Wiki</a> 기여자들이 정리한 것이며, rbnorway.org에도 감사를 전합니다.<br>
   비공식 팬 제작 도구이며 게임 패치에 따라 값이 다를 수 있습니다. 행을 누르면 상세 정보가 열립니다.
@@ -508,7 +509,7 @@ async function loadChar(id){
     const data = await r.json(); if(cur !== id) return;
     const nk = (await nicks)[id] || {};
     const kn = (await namesKo)[id] || {};
-    data.forEach(m => { m.nick = nk[m.id] || []; m.en = m.name; m.name = kn[m.id] || m.name; });
+    data.forEach(m => { for (const k in m) m[k] = Array.isArray(m[k]) ? m[k].map(KO.unent) : typeof m[k] === 'string' ? KO.unent(m[k]) : m[k]; m.nick = nk[m.id] || []; m.en = m.name; m.name = kn[m.id] || m.name; });
     KO.setStances(STANCE_KO[id]); moves = data; stances = stanceFilters(id, data);
   } catch(err){ $('#list').innerHTML = '<p class="empty">데이터를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.</p>'; return; }
   render();

@@ -17,8 +17,11 @@ window.KO = (() => {
   // 지금 보고 있는 캐릭터의 자세 약어 → 한글 이름 (index.html 의 STANCE_KO)
   let ST = {};
   const setStances = m => { ST = m || {}; };
+  // 데이터에 남은 HTML 엔티티(&#58; = 저스트 입력 ':' 등)를 글자로 되돌린다
+  const NAMED = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
+  const unent = v => { v = String(v ?? ''); for (let i = 0; i < 3 && /&(#x?[0-9a-f]+|[a-z]+);/i.test(v); i++) v = v.replace(/&(?:#(\d+)|#x([0-9a-f]+)|([a-z]+));/gi, (m, d, h, n) => d ? String.fromCodePoint(+d) : h ? String.fromCodePoint(parseInt(h, 16)) : NAMED[n.toLowerCase()] ?? m); return v; };
   function lex(s) {
-    s = String(s).replace(/\bSWA\.(?=[udfbnUDFBN])/g, 'qcb,').replace(/\bSWA\./g, 'qcb+');   // 스웨이(SWA)는 214 화살표로
+    s = unent(s).replace(/\bSWA\.(?=[udfbnUDFBN])/g, 'qcb,').replace(/\bSWA\./g, 'qcb+');   // 스웨이(SWA)는 214 화살표로
     s = s.replace(/During enemy wall stun/i, '상대 벽꽝 중');
     const toks = [];
     for (const m of s.matchAll(TOKEN)) {
@@ -49,7 +52,9 @@ window.KO = (() => {
       if (t.k === 'dir') {
         const p = toks[i - 1], afterDir = p?.k === 'dir' || (p?.v === ',' && toks[i - 2]?.k === 'dir');
         out += ARROW[t.n] + (t.hold && !afterDir ? '꾹' : '');
-      } else out += t.v;
+      } else if (t.k === 'sym' && t.v === ':') out += ' 저스트 ';
+      else if (t.k === 'sym' && t.v === '#') out += ' 동시 ';
+      else out += t.v;
     });
     return out.replace(/\s+/g, ' ').trim();
   }
@@ -96,7 +101,9 @@ window.KO = (() => {
         out += groups.length > 1 ? `<span class="kseq">${groups.map(btnIcon).join('')}</span>` : btnIcon(groups[0]);
         continue;
       }
-      if (t.k === 'sym' && t.v === ',') out += '<span class="kc">,</span>';
+      if (t.k === 'sym' && t.v === ':') out += '<span class="kj" title="저스트 입력: 앞 입력과 정확한 타이밍에 이어서 입력">저스트</span>';
+      else if (t.k === 'sym' && t.v === '#') out += '<span class="kj" title="같은 프레임에 동시 입력">동시</span>';
+      else if (t.k === 'sym' && t.v === ',') out += '<span class="kc">,</span>';
       else if (t.k === 'sym' && t.v === '+') out += '<span class="kc">+</span>';
       else if (t.st) out += `<span class="kst" title="${escH(t.st)}">${escH(t.v.trim())}</span>`;
       else out += `<span class="kt">${escH(t.v)}</span>`;
@@ -192,7 +199,7 @@ window.KO = (() => {
   const mch = m => String.fromCharCode(64 + m);
   const MTOK = /(qcf|qcb|hcf|hcb)(?![a-zA-Z])|((?:[A-Za-z][A-Za-z0-9]*\.)+|(?:ws|ss[lr]?)(?=\d))|(ub|uf|db|df|u|d|f|b|n)(?![a-z])|([1-4])|(\*)|(~)|(\+)|([A-Za-z]+)|[\s\S]/gi;
   function moveKeys(cmd) {
-    const s = String(cmd || '').replace(/\bSWA\.(?=[udfbnUDFBN])/g, 'qcb,').replace(/\bSWA\./g, 'qcb+').replace(/&#58;/g, ':').replace(/​/g, '').replace(/\([^)]*\)\.?/g, '');
+    const s = unent(cmd || '').replace(/\bSWA\.(?=[udfbnUDFBN])/g, 'qcb,').replace(/\bSWA\./g, 'qcb+').replace(/​/g, '').replace(/\([^)]*\)\.?/g, '');
     return s.split(/\s*\/\s*|_/).map(v => {
       v = v.trim();
       const pm = v.match(/^((?:[A-Za-z][A-Za-z0-9]*\.)+|(?:ws|ss[lr]?)(?=\d))/);
@@ -286,5 +293,5 @@ window.KO = (() => {
     return out;
   }
 
-  return { setStances, cmd, cmdHTML, frame, crush, note, lv: LV, moveKeys, query, match, koHTML, dirIcon, btnIcon };
+  return { setStances, unent, cmd, cmdHTML, frame, crush, note, lv: LV, moveKeys, query, match, koHTML, dirIcon, btnIcon };
 })();

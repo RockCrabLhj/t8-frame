@@ -1,4 +1,4 @@
-import json, os, re, sys
+import html, json, os, re, sys
 src, out = sys.argv[1], sys.argv[2]
 
 def blocks(text):
@@ -61,6 +61,7 @@ def _tpl(m):
 
 def clean(v):
     if not v: return ''
+    v = html.unescape(html.unescape(v))   # &#58; 등 엔티티 → 글자 (저스트 입력 ':')
     v = v.replace('{+', '(+').replace('{-', '(-')
     for _ in range(8):
         v2 = re.sub(r'\{\{([^{}]*)\}\}', _tpl, v, flags=re.S)
@@ -114,7 +115,7 @@ def full(mid, stack=()):
     if parent and parent in raw and parent not in stack:
         p = full(parent, stack + (mid,))
         for key in ('input', 'target', 'damage'):
-            mine = f.get(key, '')
+            mine = html.unescape(html.unescape(f.get(key, '')))
             res[key] = p.get(key, '') + mine if mine.startswith(',') or (key == 'input' and mine[:1] in (',', '~', ':')) else (mine or p.get(key, ''))
         st = f.get('startup', '')
         res['startup'] = p.get('startup', '') if (not st or st.startswith(',')) else st
