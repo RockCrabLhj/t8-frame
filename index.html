@@ -127,6 +127,18 @@ input[type=search]::placeholder{color:var(--faint)}
 .notes li+li{margin-top:2px}
 .notes li.in{list-style:circle;margin-left:16px;color:var(--soft)}
 .det .none{margin:0;color:var(--soft);font-size:0.875rem}
+/* 기술 영상: 펼친 행 맨 위, 반복 재생 */
+.vid{grid-column:1/-1;max-width:560px;width:100%}
+.vbox{position:relative;aspect-ratio:16/9;background:var(--shade);overflow:hidden}
+.vbox video,.vbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:contain;background:var(--shade)}
+.vbox video{cursor:pointer}
+.vbar{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:0.75rem;color:var(--soft)}
+.vbar a{color:inherit;text-underline-offset:2px}
+.vbar button{all:unset;cursor:pointer;height:28px;padding:0 10px;background:var(--surface-3);color:var(--ink-2);font:700 0.75rem var(--font-body);-webkit-tap-highlight-color:transparent}
+.vbar button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.vbar button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.vbar .src{margin-left:auto;text-align:right}
+.vmsg{position:absolute;inset:0;display:grid;place-items:center;color:var(--soft);font-size:0.8125rem;text-align:center;padding:12px}
 .empty{padding:48px 0;text-align:center;color:var(--soft)}
 footer{color:var(--soft);font-size:0.8125rem;padding-block:28px 40px;border-top:1px solid var(--line);margin-top:24px}
 footer a{color:inherit;text-underline-offset:2px}
@@ -244,7 +256,7 @@ img.ki{object-fit:contain;-webkit-user-drag:none;user-select:none}
   흰 화살표는 방향, 별은 중립, 회색으로 채운 화살표는 방향 유지입니다. 4버튼 아이콘에서 흰 버튼이 누르는 버튼이고(왼쪽 LP, 위 RP, 아래 LK, 오른쪽 RK), [ ]는 연속 입력, ‘저스트’는 앞 입력에 정확한 타이밍으로 이어 넣는 입력, ‘동시’는 같은 프레임에 함께 누르는 입력입니다. 주황 아이콘은 바닥 파괴, 초록 아이콘은 벽꽝(월 스플랫·발코니 브레이크), 파란 아이콘은 히트 인게이저, 빨간 아이콘은 토네이도 기술입니다. 커맨드 이미지 출처: <a href="https://github.com/ToonRaon/TekkenCommand">ToonRaon/TekkenCommand</a>. 프레임 뒤 a, d, c, g 같은 기호는 원문 그대로 둡니다. 자세 약칭(LFS 등)은 둥근 칸에 한글 이름으로 보여 주고, 원문 표기로 보기를 누르면 약칭 그대로 나옵니다.<br>
   굵은 글씨 은어와 한글 기술명은 <a href="https://namu.wiki">나무위키</a> 캐릭터 기술 문서를 참고했습니다.<br>
   프레임 데이터는 <a href="https://tekkendocs.com">tekkendocs.com</a>과 <a href="https://wavu.wiki">Wavu Wiki</a> 기여자들이 정리한 것이며, rbnorway.org에도 감사를 전합니다.<br>
-  비공식 팬 제작 도구이며 게임 패치에 따라 값이 다를 수 있습니다. 행을 누르면 상세 정보가 열립니다.
+  비공식 팬 제작 도구이며 게임 패치에 따라 값이 다를 수 있습니다. 행을 누르면 상세 정보와 기술 영상이 열립니다. 기술 영상은 <a href="https://wavu.wiki">Wavu Wiki</a>에 올라온 영상을 그대로 재생하며, 없는 기술은 <a href="https://tekkendocs.com">tekkendocs.com</a>이 정리한 유튜브 구간을 보여 줍니다. 영상 속 게임 화면의 저작권은 Bandai Namco Entertainment에 있습니다.
 </footer>
 </div>
 
@@ -462,6 +474,7 @@ function render(){
       ${frameCell(m.st,'st')}${frameCell(m.blk,'blk')}${frameCell(m.hit,'hit')}</button>${isOpen ? detail(m) : ''}</div>`;
   }
   $('#list').innerHTML = html;
+  if(open.size) wireVideos();
 }
 
 function detail(m){
@@ -469,10 +482,43 @@ function detail(m){
   const rows = [['은어', m.nick.join(', ')],['영문명', m.en !== m.name ? m.en : ''],['판정', ko ? KO.lv(m.lv) : m.lv],['데미지', m.dmg],['발생', m.st],['가드 시', F(m.blk)],['히트 시', F(m.hit)],['카운터 히트', F(m.ch)],['회피 판정', ko ? KO.crush(m.crush) : m.crush],['회복', m.recv],['총 프레임', m.tot],['다른 입력', showCmd(m.alt)],['원문 커맨드', ko ? m.cmd : '']]
     .filter(r => r[1]).map(([k,v]) => `<div class="stat"><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('');
   const notes = m.notes.length ? '<ul class="notes">' + m.notes.map(n => `<li class="${n.startsWith('  ') ? 'in' : ''}">${esc(ko ? KO.note(n.trim()) : n.trim())}</li>`).join('') + '</ul>' : '<p class="none">비고 없음</p>';
-  return `<div class="det"><dl class="stats">${rows}</dl><div>${notes}</div></div>`;
+  return `<div class="det">${videoHTML(m)}<dl class="stats">${rows}</dl><div>${notes}</div></div>`;
+}
+
+// ── 기술 영상 (data/videos.json, tools/build_videos.py 로 만든다) ──
+// Wavu Wiki 기술 영상(mp4)을 먼저, 없거나 못 불러오면 tekkendocs.com 이 정리한 유튜브 구간을 보여 준다
+let vids = {}, slow = store.get('t8-slow') === '1';
+const WAVU = p => 'https://wavu.wiki/w/images/' + p.split('/').map((x,i) => i < 2 ? x : encodeURIComponent(x)).join('/');
+const ytURL = y => { const [id,s,e] = y.split(','); return `https://www.youtube-nocookie.com/embed/${id}?start=${s}&end=${e}&autoplay=1&mute=1&playsinline=1&rel=0&modestbranding=1`; };
+const ytLink = y => { const [id,s] = y.split(','); return `https://www.youtube.com/watch?v=${id}&t=${s}s`; };
+function ytHTML(y){
+  return `<div class="vbox"><iframe src="${esc(ytURL(y))}" title="기술 영상" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" loading="lazy"></iframe></div>
+    <div class="vbar"><span class="src">영상: <a href="${esc(ytLink(y))}" target="_blank" rel="noopener">YouTube 원본</a> · 구간 <a href="https://tekkendocs.com" target="_blank" rel="noopener">tekkendocs.com</a></span></div>`;
+}
+function videoHTML(m){
+  const v = vids[m.id];
+  if(!v) return '<div class="vid"><p class="none">이 기술은 아직 영상이 없습니다.</p></div>';
+  if(!v.w) return `<div class="vid">${ytHTML(v.y)}</div>`;
+  return `<div class="vid" data-y="${esc(v.y || '')}"><div class="vbox"><video src="${esc(WAVU(v.w))}" autoplay muted loop playsinline preload="auto" aria-label="기술 영상, 누르면 멈춤/재생"></video></div>
+    <div class="vbar"><button type="button" class="vslow" aria-pressed="${slow}">느리게</button><span class="src">영상: <a href="https://wavu.wiki" target="_blank" rel="noopener">Wavu Wiki</a></span></div></div>`;
+}
+// 새로 그린 영상에 속도를 맞추고, 못 불러오면 유튜브 구간(있으면)으로 바꾼다
+function wireVideos(){
+  $('#list').querySelectorAll('.vid video').forEach(vd => {
+    vd.playbackRate = slow ? 0.5 : 1;
+    vd.addEventListener('loadeddata', () => { vd.playbackRate = slow ? 0.5 : 1; });
+    vd.addEventListener('error', () => {
+      const box = vd.closest('.vid'), y = box.dataset.y;
+      box.innerHTML = y ? ytHTML(y) : '<div class="vbox"><p class="vmsg">영상을 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.</p></div>';
+    }, { once: true });
+  });
 }
 
 $('#list').addEventListener('click', e => {
+  const vd = e.target.closest('.vid video');
+  if(vd){ vd.paused ? vd.play() : vd.pause(); return; }
+  const sb = e.target.closest('.vslow');
+  if(sb){ slow = !slow; store.set('t8-slow', slow ? '1' : ''); $('#list').querySelectorAll('.vslow').forEach(x => x.setAttribute('aria-pressed', String(slow))); $('#list').querySelectorAll('.vid video').forEach(x => x.playbackRate = slow ? 0.5 : 1); return; }
   const b = e.target.closest('.mv>button'); if(!b) return;
   const id = b.dataset.id; open.has(id) ? open.delete(id) : open.add(id); render();
 });
@@ -551,6 +597,8 @@ async function getData(path){
 const nicks = getData('data/nicknames.json').then(r => r.ok ? r.json() : {}).catch(() => ({}));
 // 한글 기술명 (나무위키, tools/build_movenames.js 로 만든다). 없으면 영문명 그대로
 const namesKo = getData('data/names_ko.json').then(r => r.ok ? r.json() : {}).catch(() => ({}));
+// 기술 영상 목록 (tools/build_videos.py 로 만든다). 늦게 와도 펼친 행에 바로 반영
+getData('data/videos.json').then(r => r.ok ? r.json() : {}).catch(() => ({})).then(all => { window._vids = all; if(cur){ vids = all[cur] || {}; if(open.size) render(); } });
 async function loadChar(id){
   cur = id; open.clear(); filt = ''; sort = 'base'; dir = 1; $('#q').value = '';
   const ch = chars.find(c => c.id === id) || {id, en: id, ko: id};
@@ -562,6 +610,7 @@ async function loadChar(id){
     const nk = (await nicks)[id] || {};
     const kn = (await namesKo)[id] || {};
     data.forEach(m => { for (const k in m) m[k] = Array.isArray(m[k]) ? m[k].map(KO.unent) : typeof m[k] === 'string' ? KO.unent(m[k]) : m[k]; m.nick = nk[m.id] || []; m.en = m.name; m.name = kn[m.id] || m.name; });
+    vids = (window._vids || {})[id] || {};
     KO.setStances(STANCE_KO[id], STANCE_MOTION[id]); moves = data; stances = stanceFilters(id, data);
   } catch(err){ $('#list').innerHTML = '<p class="empty">데이터를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.</p>'; return; }
   render();
