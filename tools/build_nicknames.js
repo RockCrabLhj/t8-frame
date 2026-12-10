@@ -23,6 +23,13 @@ let problems = 0;
 const COMMON = { 'Crouch Jab': ['짠손'], 'Crouch Straight': ['오른짠손'], 'Crouch Spin Kick': ['왼짠발'], 'Crouch Shin Kick': ['짠발'], 'Toe Smash': ['기상킥'] };
 const chars = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'characters.json'), 'utf8'));
 for (const ch of chars) for (const m of load(ch.id)) if (COMMON[m.name]) add(ch.id, m.id, COMMON[m.name]);
+// 기상 띄우기(콤보 시동): 일어서며 나가는 기술 중 노멀 히트 +25a 이상 → 기상어퍼, 기어
+// 카즈야 기상 왼손오손(더퍼)·기상 오른손(마신권)은 제외 (사용자 요청)
+const WS_SKIP = new Set(['Kazuya-ws1,2', 'Kazuya-ws2']);
+for (const ch of chars) for (const m of load(ch.id)) {
+  const h = String(m.hit || '').match(/^\+(\d+)a/);
+  if (/^ws/.test(m.cmd) && !/[.~]/.test(m.cmd) && h && +h[1] >= 25 && !WS_SKIP.has(m.id)) add(ch.id, m.id, ['기상어퍼', '기어']);
+}
 
 const ok = m => !m.id.includes(':') && !/[A-Za-z]{4,}|\s/.test(m.cmd);
 const alts = m => String(m.alt || '').split('\n').map(s => s.replace(/^\*\s*/, '').trim()).filter(Boolean);
