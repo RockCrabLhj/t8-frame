@@ -24,6 +24,7 @@
   --stripe:rgb(231 236 240 / .02);
   --btn-on:#be222a; --btn-on-edge:#521615; --btn-off:#cdd1d6; --btn-off-edge:#50565c;
   --dir-fill:#e7ecf0; --dir-hold:#101419;
+  --name-ko:#ff6b62; --name-edge:#000000;
   --font-body:"IBM Plex Sans KR",sans-serif; --font-display:"Antonio","IBM Plex Sans KR",sans-serif;
   --gutter:max(4vw,16px);
 }
@@ -47,15 +48,16 @@ button,a{-webkit-tap-highlight-color:transparent}
 #home .tag small{font:500 0.75rem var(--font-body);color:var(--ink-2);font-style:normal;text-transform:none}
 .cgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 6px}
 @media(min-width:720px){.cgrid{gap:14px 18px}}
-.cbtn{--cut:16px;all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;justify-content:center;min-height:58px;padding:6px 26px 6px 28px;background:var(--surface-4);clip-path:polygon(var(--cut) 0,100% 0,calc(100% - var(--cut)) 100%,0 100%);transition:background-color .12s ease-out}
-.cbtn b{font:600 clamp(13px,3.6vw,24px)/1.1 var(--font-display);letter-spacing:0.02em;color:var(--ink);text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cbtn span{font:500 0.75rem/1.3 var(--font-body);color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cbtn{--cut:16px;all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;justify-content:center;min-height:58px;padding:6px 26px 6px 28px;background:var(--surface-2);clip-path:polygon(var(--cut) 0,100% 0,calc(100% - var(--cut)) 100%,0 100%);transition:background-color .12s ease-out}
+.cbtn b{font:600 clamp(13px,3.6vw,24px)/1.1 var(--font-display);letter-spacing:0.02em;color:var(--ink);-webkit-text-stroke:3px var(--name-edge);paint-order:stroke fill;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cbtn span{font:500 0.75rem/1.3 var(--font-body);color:var(--name-ko);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:719px){.cbtn{--cut:7px;min-height:46px;padding:4px 7px 4px 10px}.cbtn b{letter-spacing:0;white-space:normal}.cbtn.long b{font-size:clamp(11px,3vw,24px)}.cbtn span{font-size:0.625rem}}
 .cbtn:active{background:var(--accent)}
 .cbtn:active b,.cbtn:active span{color:var(--on-accent)}
+.cbtn:active b,.cbtn:focus-visible b{-webkit-text-stroke:0}
 .cbtn:focus-visible{outline:none;background:var(--accent)}
 .cbtn:focus-visible b,.cbtn:focus-visible span{color:var(--on-accent)}
-@media(hover:hover){.cbtn:hover{background:var(--accent)}.cbtn:hover b,.cbtn:hover span{color:var(--on-accent)}}
+@media(hover:hover){.cbtn:hover b{-webkit-text-stroke:0}.cbtn:hover{background:var(--accent)}.cbtn:hover b,.cbtn:hover span{color:var(--on-accent)}}
 #home footer{padding-inline:0}
 
 /* 프레임표 화면 */

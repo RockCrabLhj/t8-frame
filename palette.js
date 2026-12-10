@@ -28,6 +28,7 @@ function apply(){
  const light=parseInt(v.bg.slice(1,3),16)>128;
  R.style.setProperty('--stripe',light?'rgb(0 0 0 / .03)':'rgb(231 236 240 / .02)');
  R.style.setProperty('--faint',light?v.soft:'#6c7278');
+ R.style.setProperty('--name-ko',light?'#c0121f':'#ff6b62');R.style.setProperty('--name-edge',light?'transparent':'#000000');
  R.style.setProperty('--btn-on-edge',light?'#7a0c15':'#521615');R.style.setProperty('--btn-off-edge',light?'#888':'#50565c');R.style.setProperty('--accent-wash',rgba(v.accent,.06));R.style.setProperty('--accent-tint',rgba(v.accent,.12));
  st.set(cur);
  if(!panel)return;
