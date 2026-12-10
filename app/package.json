@@ -1,0 +1,11 @@
+{
+  "name": "t8-frame-android",
+  "private": true,
+  "description": "웹 프레임표를 안드로이드 앱(APK)으로 감싼다. 빌드는 .github/workflows/android.yml 에서 한다.",
+  "dependencies": {
+    "@capacitor/android": "^9.1.1",
+    "@capacitor/app": "^9.0.2",
+    "@capacitor/cli": "^9.1.1",
+    "@capacitor/core": "^9.1.1"
+  }
+}

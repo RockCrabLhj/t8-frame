@@ -532,17 +532,30 @@ syncNota();
   show(store.get('t8-pad') === '1');
 })();
 
+// 안드로이드 앱: 데이터는 앱 안에 들어 있고, 인터넷이 되면 사이트에서 최신 데이터를 받아 캐시해 둔다 (패치 때 앱 재설치 불필요)
+const NATIVE = !!window.Capacitor?.isNativePlatform?.();
+const REMOTE = 'https://rockcrablhj.github.io/t8-frame/';
+async function getData(path){
+  if(!NATIVE) return fetch(path);
+  const c = await caches.open('t8-remote').catch(() => null);
+  try {
+    const r = await fetch(REMOTE + path, { cache: 'no-cache', signal: AbortSignal.timeout(3000) });
+    if(r.ok){ if(c) await c.put(path, r.clone()).catch(() => {}); return r; }
+  } catch(e){}
+  const hit = c && await c.match(path).catch(() => null);
+  return hit || fetch(path);
+}
 // 은어 목록 (tools/nicknames/*.txt → tools/build_nicknames.js 로 만든다)
-const nicks = fetch('data/nicknames.json').then(r => r.ok ? r.json() : {}).catch(() => ({}));
+const nicks = getData('data/nicknames.json').then(r => r.ok ? r.json() : {}).catch(() => ({}));
 // 한글 기술명 (나무위키, tools/build_movenames.js 로 만든다). 없으면 영문명 그대로
-const namesKo = fetch('data/names_ko.json').then(r => r.ok ? r.json() : {}).catch(() => ({}));
+const namesKo = getData('data/names_ko.json').then(r => r.ok ? r.json() : {}).catch(() => ({}));
 async function loadChar(id){
   cur = id; open.clear(); filt = ''; sort = 'base'; dir = 1; $('#q').value = '';
   const ch = chars.find(c => c.id === id) || {id, en: id, ko: id};
   $('#cname').textContent = enName(ch); $('#count').textContent = ch.ko;
   $('#list').innerHTML = '<p class="empty">데이터를 불러오는 중…</p>';
   try {
-    const r = await fetch('data/' + id + '.json'); if(!r.ok) throw new Error(r.status);
+    const r = await getData('data/' + id + '.json'); if(!r.ok) throw new Error(r.status);
     const data = await r.json(); if(cur !== id) return;
     const nk = (await nicks)[id] || {};
     const kn = (await namesKo)[id] || {};
@@ -581,7 +594,7 @@ function route(){
   else { cur = ''; window.scrollTo(0, 0); }
 }
 async function start(){
-  try { chars = await (await fetch('data/characters.json')).json(); KO.setChars?.(chars); }
+  try { chars = await (await getData('data/characters.json')).json(); KO.setChars?.(chars); }
   catch(e){ document.body.insertAdjacentHTML('afterbegin', '<p class="empty">캐릭터 목록을 불러오지 못했습니다.</p>'); return; }
   renderHome();
   $('#back').addEventListener('click', () => { location.hash = ''; });
@@ -598,6 +611,6 @@ async function start(){
   route();
 }
 start();
-if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
+if(!NATIVE && 'serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>

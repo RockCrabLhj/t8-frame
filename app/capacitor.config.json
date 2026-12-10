@@ -1,0 +1,13 @@
+{
+  "appId": "io.github.rockcrablhj.t8frame",
+  "appName": "T8 프레임",
+  "webDir": "www",
+  "backgroundColor": "#101419",
+  "plugins": {
+    "SystemBars": {
+      "insetsHandling": "native",
+      "initialViewportFitValueHint": "cover",
+      "style": "DARK"
+    }
+  }
+}
