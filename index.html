@@ -309,6 +309,8 @@ const FILTERS = [
   ['pc','파워크래시', m => /\bpc\d/.test(m.crush) || has(m, /Power crush/i)],
   ['homing','호밍', m => has(m, /Homing/)],
   ['tornado','토네이도', isTornado],
+  ['wall','벽꽝', isWall],
+  ['floor','바닥파괴', isFloor],
   ['throw','잡기', m => m.sec === 'Throws' || /^t|^th/i.test(m.lv)],
 ];
 // 캐릭터별 자세 탭: 데이터의 자세 구역(HRS (Horse Stance) 등)마다 탭 하나. 이름은 나무위키 표기 위주
