@@ -269,7 +269,9 @@ const isPC = m => /\bpc\d/.test(m.crush);
 const isFC = m => [m.blk, m.hit, m.ch].some(v => /\d+c\b/.test(v || '')) || m.notes.some(n => /forc\w* (the opponent to )?crouch|opponent (recovers|forced) crouching/i.test(n));
 // 호밍: '의사 호밍(pseudo homing)'·물음표 달린 추정은 빼고 확실한 호밍만
 const isHoming = m => m.notes.some(n => /^Homing( during heat)?$|hit is homing/i.test(n.trim()));
-const badges = m => (isHoming(m) ? '<img class="badge" src="img/homing.png" alt="호밍" title="호밍">' : '') + (isPC(m) ? '<img class="badge" src="img/power-crush.png" alt="파워크래시" title="파워크래시">' : '') + (isFC(m) ? '<img class="badge" src="img/force-crouch.png" alt="강제 앉기" title="강제 앉기">' : '') + (isFloor(m) ? '<img class="badge" src="img/floor.png" alt="바닥 파괴" title="바닥 파괴">' : '') + (isWall(m) ? '<img class="badge" src="img/wall.png" alt="벽꽝" title="벽꽝(월 스플랫·발코니 브레이크)">' : '') + (isEngager(m) ? '<img class="badge" src="img/heat-engager.png" alt="히트 인게이저" title="히트 인게이저">' : '') +
+// 회복 가능 데미지만 주는 기술
+const isChip = m => m.notes.some(n => /^(Only deals recoverable damage|100% recoverable damage|Throw deals recoverable damage only)$/i.test(n.trim()));
+const badges = m => (isChip(m) ? '<img class="badge" src="img/chip.png" alt="회복 가능 데미지만 줌" title="회복 가능 데미지만 줌">' : '') + (isHoming(m) ? '<img class="badge" src="img/homing.png" alt="호밍" title="호밍">' : '') + (isPC(m) ? '<img class="badge" src="img/power-crush.png" alt="파워크래시" title="파워크래시">' : '') + (isFC(m) ? '<img class="badge" src="img/force-crouch.png" alt="강제 앉기" title="강제 앉기">' : '') + (isFloor(m) ? '<img class="badge" src="img/floor.png" alt="바닥 파괴" title="바닥 파괴">' : '') + (isWall(m) ? '<img class="badge" src="img/wall.png" alt="벽꽝" title="벽꽝(월 스플랫·발코니 브레이크)">' : '') + (isEngager(m) ? '<img class="badge" src="img/heat-engager.png" alt="히트 인게이저" title="히트 인게이저">' : '') +
   (isTornado(m) ? '<img class="badge" src="img/tornado.png" alt="토네이도" title="토네이도">' : '');
 
 function levelChips(lv){
