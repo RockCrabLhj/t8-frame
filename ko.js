@@ -16,12 +16,22 @@ window.KO = (() => {
 
   // 지금 보고 있는 캐릭터의 자세 약어 → 한글 이름 (index.html 의 STANCE_KO)
   let ST = {};
-  const setStances = m => { ST = m || {}; };
+  let MV = null;   // 커맨드 입력 이동(CD → f,n,d,df 등)
+  const setStances = (m, mv) => {
+    ST = m || {};
+    const ks = Object.keys(mv || {});
+    MV = ks.length ? { re: new RegExp('\\b(' + ks.join('|') + ')\\.(?=([udfbnUDFBN])?)', 'g'), map: mv } : null;
+  };
+  // CD.1 → f,n,d,df+1, CD.f → f,n,d,df,f (SWA. 는 모든 캐릭터에서 214)
+  const motion = s => {
+    s = s.replace(/\bSWA\.(?=[udfbnUDFBN])/g, 'qcb,').replace(/\bSWA\./g, 'qcb+');
+    return MV ? s.replace(MV.re, (x, c, d) => MV.map[c] + (d ? ',' : '+')) : s;
+  };
   // 데이터에 남은 HTML 엔티티(&#58; = 저스트 입력 ':' 등)를 글자로 되돌린다
   const NAMED = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
   const unent = v => { v = String(v ?? ''); for (let i = 0; i < 3 && /&(#x?[0-9a-f]+|[a-z]+);/i.test(v); i++) v = v.replace(/&(?:#(\d+)|#x([0-9a-f]+)|([a-z]+));/gi, (m, d, h, n) => d ? String.fromCodePoint(+d) : h ? String.fromCodePoint(parseInt(h, 16)) : NAMED[n.toLowerCase()] ?? m); return v; };
   function lex(s) {
-    s = unent(s).replace(/\bSWA\.(?=[udfbnUDFBN])/g, 'qcb,').replace(/\bSWA\./g, 'qcb+');   // 스웨이(SWA)는 214 화살표로
+    s = motion(unent(s));   // 스웨이(SWA)는 214 화살표로
     s = s.replace(/During enemy wall stun/i, '상대 벽꽝 중');
     const toks = [];
     for (const m of s.matchAll(TOKEN)) {
@@ -199,7 +209,7 @@ window.KO = (() => {
   const mch = m => String.fromCharCode(64 + m);
   const MTOK = /(qcf|qcb|hcf|hcb)(?![a-zA-Z])|((?:[A-Za-z][A-Za-z0-9]*\.)+|(?:ws|ss[lr]?)(?=\d))|(ub|uf|db|df|u|d|f|b|n)(?![a-z])|([1-4])|(\*)|(~)|(\+)|([A-Za-z]+)|[\s\S]/gi;
   function moveKeys(cmd) {
-    const s = unent(cmd || '').replace(/\bSWA\.(?=[udfbnUDFBN])/g, 'qcb,').replace(/\bSWA\./g, 'qcb+').replace(/​/g, '').replace(/\([^)]*\)\.?/g, '');
+    const s = motion(unent(cmd || '')).replace(/​/g, '').replace(/\([^)]*\)\.?/g, '');
     return s.split(/\s*\/\s*|_/).map(v => {
       v = v.trim();
       const pm = v.match(/^((?:[A-Za-z][A-Za-z0-9]*\.)+|(?:ws|ss[lr]?)(?=\d))/);
