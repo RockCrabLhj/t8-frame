@@ -8,6 +8,13 @@ import glob, hashlib, json, os, re, sys
 src = sys.argv[1]
 here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 out = {}
+# tekkendocs 데이터엔 아직 없지만 Wavu Wiki 에 올라와 있는 영상 (2026-12-10 Wavu 파일 목록과 대조)
+EXTRA = {
+    'alisa': {'Alisa-3': 'T8-p2-alisa-3.mp4'},
+    'azucena': {'Azucena-LIB.d+3': 'T8-p2-azucena-lib.d+3.mp4'},
+    'fahkumram': {'Fahkumram-db+1': 'T8-p2-fahkumram-db+1.mp4', 'Fahkumram-db+2': 'T8-p2-fahkumram-db+2.mp4'},
+    'hwoarang': {'Hwoarang-H.RFS.f+4,4': 'T8-p2-hwoarang-h.rfs.f+4,4.mp4', 'Hwoarang-b+2': 'T8-p2-hwoarang-b+2.mp4'},
+}
 
 def wavu_path(name):
     # 미디어위키 파일 주소: 첫 글자 대문자, 공백은 _, md5 앞 1·2글자 폴더
@@ -28,6 +35,8 @@ for f in sorted(glob.glob(os.path.join(here, 'data', '*.json'))):
         if m: cur = m.group(1).strip()
         m = re.match(r'\|\s*video\s*=\s*(?:File:)?(.+\.(?:mp4|webm))\s*$', line, re.I)
         if m and cur in ids: vids.setdefault(cur, {})['w'] = wavu_path(m.group(1))
+    for k, name in EXTRA.get(cid, {}).items():
+        if k in ids and k not in vids: vids[k] = {'w': wavu_path(name)}
     of = os.path.join(src, 'data', 't8', 'overrides', cid + '-override.csv')
     if os.path.exists(of):
         for line in open(of, encoding='utf-8').read().splitlines()[1:]:
