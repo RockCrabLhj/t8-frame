@@ -458,7 +458,7 @@ function render(){
   for(const m of list){
     const isOpen = open.has(m.id);
     html += `<div class="mv"><button aria-expanded="${isOpen}" data-id="${esc(m.id)}">
-      <span>${ko ? `<span class="cmd icons" title="${esc(KO.cmd(m.cmd))}">${KO.cmdHTML(m.cmd)}</span>` : `<span class="cmd">${esc(m.cmd)}</span>`}<span class="sub">${levelChips(m.lv)}${badges(m)}${m.nick.length ? `<span class="nk">${esc(m.nick.slice(0,3).join(' · '))}</span>` : ''}${m.name ? `<span>${esc(m.name)}</span>` : ''}</span></span>
+      <span>${ko ? `<span class="cmd icons" title="${esc(KO.cmd(m.cmd))}">${KO.cmdHTML(m.cmd)}</span>` : `<span class="cmd">${esc(m.cmd)}</span>`}<span class="sub">${levelChips(m.lv)}${badges(m)}${m.name ? `<span>${esc(m.name)}</span>` : ''}</span></span>
       ${frameCell(m.st,'st')}${frameCell(m.blk,'blk')}${frameCell(m.hit,'hit')}</button>${isOpen ? detail(m) : ''}</div>`;
   }
   $('#list').innerHTML = html;
