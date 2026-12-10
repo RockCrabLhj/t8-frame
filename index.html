@@ -264,7 +264,12 @@ const isTornado = m => m.notes.some(n => /Instant Tornado|Tornado (launch|on )|^
 const isEngager = m => m.notes.some(n => /^Heat Engager$/i.test(n.trim()));
 const isWall = m => m.notes.some(n => (/wall ?-?splat/i.test(n) && !/self-wall|will not|wall-splatted opponent|doesn't|does not/i.test(n)) || /^Balcony Break/i.test(n.trim()));
 const isFloor = m => m.notes.some(n => /floor break/i.test(n) && !/does not|doesn't/i.test(n));
-const badges = m => (isFloor(m) ? '<img class="badge" src="img/floor.png" alt="바닥 파괴" title="바닥 파괴">' : '') + (isWall(m) ? '<img class="badge" src="img/wall.png" alt="벽꽝" title="벽꽝(월 스플랫·발코니 브레이크)">' : '') + (isEngager(m) ? '<img class="badge" src="img/heat-engager.png" alt="히트 인게이저" title="히트 인게이저">' : '') +
+const isPC = m => /\bpc\d/.test(m.crush);
+// 강제 앉기: 프레임 값의 c 접미(+4c 등) 또는 '상대를 앉게 만든다'는 설명
+const isFC = m => [m.blk, m.hit, m.ch].some(v => /\d+c\b/.test(v || '')) || m.notes.some(n => /forc\w* (the opponent to )?crouch|opponent (recovers|forced) crouching/i.test(n));
+// 호밍: '의사 호밍(pseudo homing)'·물음표 달린 추정은 빼고 확실한 호밍만
+const isHoming = m => m.notes.some(n => /^Homing( during heat)?$|hit is homing/i.test(n.trim()));
+const badges = m => (isHoming(m) ? '<img class="badge" src="img/homing.png" alt="호밍" title="호밍">' : '') + (isPC(m) ? '<img class="badge" src="img/power-crush.png" alt="파워크래시" title="파워크래시">' : '') + (isFC(m) ? '<img class="badge" src="img/force-crouch.png" alt="강제 앉기" title="강제 앉기">' : '') + (isFloor(m) ? '<img class="badge" src="img/floor.png" alt="바닥 파괴" title="바닥 파괴">' : '') + (isWall(m) ? '<img class="badge" src="img/wall.png" alt="벽꽝" title="벽꽝(월 스플랫·발코니 브레이크)">' : '') + (isEngager(m) ? '<img class="badge" src="img/heat-engager.png" alt="히트 인게이저" title="히트 인게이저">' : '') +
   (isTornado(m) ? '<img class="badge" src="img/tornado.png" alt="토네이도" title="토네이도">' : '');
 
 function levelChips(lv){
@@ -306,7 +311,7 @@ function frameCell(v, kind){
 const FILTERS = [
   ['','전체', () => true],
   ['heat','히트 관련', m => m.sec === 'Heat' || has(m, /Heat (Engager|Smash|Burst|Dash)/)],
-  ['pc','파워크래시', m => /\bpc\d/.test(m.crush) || has(m, /Power crush/i)],
+  ['pc','파워크래시', isPC],
   ['homing','호밍', m => has(m, /Homing/)],
   ['tornado','토네이도', isTornado],
   ['wall','벽꽝', isWall],
