@@ -38,7 +38,7 @@
   };
   let ST = {};
   const origSet = KO.setStances;
-  KO.setStances = m => { ST = m || {}; origSet(m); };
+  KO.setStances = (m, mv) => { ST = m || {}; origSet(m, mv); };
   const st = s => {
     const parts = s.trim().split(/\s*(?:,|\/| or | and )\s*/);
     return parts.map(p => ST[p] || GEN[p] || p).join('·');
