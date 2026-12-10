@@ -1,0 +1,63 @@
+# 안드로이드 앱(APK)을 만들어 GitHub 릴리스에 올린다.
+# 최신 APK: https://github.com/RockCrabLhj/t8-frame/releases/latest/download/t8-frame.apk
+name: Android APK
+on:
+  push:
+    branches: [main]
+    paths: ['index.html', 'ko.js', 'notes-ko.js', 'palette.js', 'img/**', 'icon-*.png', 'app/**', '.github/workflows/android.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: android-apk
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: android-actions/setup-android@v3
+      - name: Prepare Capacitor project
+        working-directory: app
+        run: |
+          pip install pillow
+          npm install
+          python3 prepare.py web
+          npx cap add android
+          python3 prepare.py android ${{ github.run_number }}
+          npx cap sync android
+      - name: Signing key
+        env:
+          KS_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+          KS_PASS_SECRET: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        run: |
+          # 저장소 Secrets 에 서명 키가 있으면 그것을 쓴다 (업데이트 설치가 이어짐).
+          # 없으면 이번 빌드만 쓰는 임시 키를 만든다 (다음 버전 설치 때 기존 앱을 지워야 함).
+          if [ -n "$KS_B64" ]; then
+            echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/release.jks"
+            echo "KS_PASS=$KS_PASS_SECRET" >> "$GITHUB_ENV"
+            echo "SIGN_NOTE=" >> "$GITHUB_ENV"
+          else
+            P=$(openssl rand -hex 16)
+            keytool -genkeypair -keystore "$RUNNER_TEMP/release.jks" -alias t8frame -keyalg RSA -keysize 2048 -validity 36500 -storepass "$P" -keypass "$P" -dname "CN=T8 Frame"
+            echo "::add-mask::$P"
+            echo "KS_PASS=$P" >> "$GITHUB_ENV"
+            echo "SIGN_NOTE=(임시 서명: 다음 버전을 설치하려면 이 앱을 지우고 설치해야 합니다)" >> "$GITHUB_ENV"
+          fi
+          echo "KS_FILE=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
+      - name: Build APK
+        working-directory: app/android
+        run: ./gradlew assembleRelease --no-daemon
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp app/android/app/build/outputs/apk/release/app-release.apk t8-frame.apk
+          gh release create "app-v1.0.${{ github.run_number }}" t8-frame.apk \
+            --title "T8 프레임 앱 1.0.${{ github.run_number }}" \
+            --notes "안드로이드 앱. t8-frame.apk 를 받아 설치하세요. 프레임 데이터는 앱 안에 들어 있고, 인터넷이 되면 사이트에서 최신 데이터를 받아 둡니다. $SIGN_NOTE" \
+            --latest

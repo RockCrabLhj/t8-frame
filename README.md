@@ -29,3 +29,11 @@ id:Hwoarang-f,n,df#4 = 초스카이, 초스카   # 커맨드로 안 좁혀질 �
 ```
 
 고친 뒤 `node tools/build_nicknames.js`를 실행하면 `data/nicknames.json`이 다시 만들어집니다. 맞는 기술을 못 찾은 줄은 화면에 표시됩니다. `sw.js`의 `CACHE` 값도 바꿔 주세요.
+
+## 안드로이드 앱
+
+`main`에 웹 파일이 바뀌면 GitHub Actions(`.github/workflows/android.yml`)가 Capacitor로 APK를 만들어 릴리스에 올립니다.
+
+- 최신 APK: https://github.com/RockCrabLhj/t8-frame/releases/latest/download/t8-frame.apk
+- 프레임 데이터는 앱 안에 들어 있어 인터넷 없이도 볼 수 있고, 인터넷이 되면 사이트에서 최신 `data/*.json`을 받아 캐시합니다. 데이터만 바뀐 패치는 앱을 다시 설치할 필요가 없습니다.
+- 앱 설정은 `app/` 폴더(`capacitor.config.json`, `prepare.py`)에 있습니다. APK 서명 키는 저장소 Secrets(`ANDROID_KEYSTORE_B64`, `ANDROID_KEYSTORE_PASSWORD`)에 둡니다. 없으면 빌드마다 임시 키로 서명합니다.
