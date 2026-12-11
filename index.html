@@ -139,8 +139,9 @@ input[type=search]::placeholder{color:var(--faint)}
 .vbar button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .vbar .src{margin-left:auto;text-align:right}
 .vbar.vnone{margin-top:0;flex-wrap:wrap;gap:8px 12px;font-size:0.8125rem}
-.vsearch{display:inline-flex;align-items:center;height:30px;padding:0 12px;background:var(--surface-3);color:var(--ink)!important;font-weight:700;text-decoration:none}
-.vsearch:active{background:var(--accent);color:var(--on-accent)!important}
+.vbar .vyt{height:30px;padding:0 12px;color:var(--ink);font-size:0.8125rem}
+.vyt,.vsearch{display:inline-flex;align-items:center;height:30px;padding:0 12px;background:var(--surface-3);color:var(--ink)!important;font-weight:700;text-decoration:none}
+.vyt:active,.vsearch:active{background:var(--accent);color:var(--on-accent)!important}
 .vmsg{position:absolute;inset:0;display:grid;place-items:center;color:var(--soft);font-size:0.8125rem;text-align:center;padding:12px}
 .empty{padding:48px 0;text-align:center;color:var(--soft)}
 footer{color:var(--soft);font-size:0.8125rem;padding-block:28px 40px;border-top:1px solid var(--line);margin-top:24px}
@@ -498,13 +499,16 @@ function ytHTML(y){
   return `<div class="vbox"><iframe src="${esc(ytURL(y))}" title="기술 영상" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" loading="lazy"></iframe></div>
     <div class="vbar"><span class="src">영상: <a href="${esc(ytLink(y))}" target="_blank" rel="noopener">YouTube 원본</a> · 구간 <a href="https://tekkendocs.com" target="_blank" rel="noopener">tekkendocs.com</a></span></div>`;
 }
+// 유튜브 구간은 자동 재생하지 않고 버튼을 눌렀을 때만 불러온다 (모바일 광고 방지). 한 번 연 기술은 다시 그려도 열린 채로 둔다
+const ytOn = new Set();
+const ytBtnHTML = y => `<div class="vbar vnone"><span>Wavu Wiki 영상이 없는 기술입니다.</span><button type="button" class="vyt" data-y="${esc(y)}">유튜브 영상 보기</button></div>`;
 function videoHTML(m){
   const v = vids[m.id];
   if(!v){   // 영상이 없는 기술: 유튜브 검색으로 바로 찾아볼 수 있게
     const ch = chars.find(c => c.id === cur), q = `Tekken 8 ${ch ? enName(ch) : cur} ${m.en || ''} ${m.cmd}`.replace(/\s+/g,' ').trim();
     return `<div class="vid"><div class="vbar vnone"><span>Wavu Wiki와 tekkendocs에 아직 이 기술 영상이 없습니다.</span><a class="vsearch" href="https://www.youtube.com/results?search_query=${encodeURIComponent(q)}" target="_blank" rel="noopener">유튜브에서 찾아보기</a></div></div>`;
   }
-  if(!v.w) return `<div class="vid">${ytHTML(v.y)}</div>`;
+  if(!v.w) return `<div class="vid" data-mid="${esc(m.id)}">${ytOn.has(m.id) ? ytHTML(v.y) : ytBtnHTML(v.y)}</div>`;
   return `<div class="vid" data-y="${esc(v.y || '')}"><div class="vbox"><video src="${esc(WAVU(v.w))}" autoplay muted loop playsinline preload="auto" aria-label="기술 영상, 누르면 멈춤/재생"></video></div>
     <div class="vbar"><button type="button" class="vslow" aria-pressed="${slow}">느리게</button><span class="src">영상: <a href="https://wavu.wiki" target="_blank" rel="noopener">Wavu Wiki</a></span></div></div>`;
 }
@@ -515,7 +519,7 @@ function wireVideos(){
     vd.addEventListener('loadeddata', () => { vd.playbackRate = slow ? 0.5 : 1; });
     vd.addEventListener('error', () => {
       const box = vd.closest('.vid'), y = box.dataset.y;
-      box.innerHTML = y ? ytHTML(y) : '<div class="vbox"><p class="vmsg">영상을 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.</p></div>';
+      box.innerHTML = y ? ytBtnHTML(y) : '<div class="vbox"><p class="vmsg">영상을 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.</p></div>';
     }, { once: true });
   });
 }
@@ -523,6 +527,8 @@ function wireVideos(){
 $('#list').addEventListener('click', e => {
   const vd = e.target.closest('.vid video');
   if(vd){ vd.paused ? vd.play() : vd.pause(); return; }
+  const yb = e.target.closest('.vyt');
+  if(yb){ const box = yb.closest('.vid'); if(box.dataset.mid) ytOn.add(box.dataset.mid); box.innerHTML = ytHTML(yb.dataset.y); return; }
   const sb = e.target.closest('.vslow');
   if(sb){ slow = !slow; store.set('t8-slow', slow ? '1' : ''); $('#list').querySelectorAll('.vslow').forEach(x => x.setAttribute('aria-pressed', String(slow))); $('#list').querySelectorAll('.vid video').forEach(x => x.playbackRate = slow ? 0.5 : 1); return; }
   const b = e.target.closest('.mv>button'); if(!b) return;
