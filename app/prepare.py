@@ -13,12 +13,14 @@ def web():
     www = os.path.join(HERE, 'www')
     shutil.rmtree(www, ignore_errors=True)
     os.makedirs(www)
-    for f in ['index.html', 'ko.js', 'notes-ko.js', 'palette.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png']:
+    for f in ['index.html', 'ko.js', 'notes-ko.js', 'palette.js', 'app-version.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png']:
         shutil.copy(os.path.join(ROOT, f), www)
     for d in ['data', 'img']:
         shutil.copytree(os.path.join(ROOT, d), os.path.join(www, d))
 
 def android(version):
+    with open(os.path.join(HERE, 'www/app-version.js'), 'w') as f:
+        f.write(f'window.APP_VERSION = {int(version)};\n')
     res = os.path.join(HERE, 'android/app/src/main/res')
     icon = Image.open(os.path.join(ROOT, 'icon-512.png')).convert('RGBA')
     mask = Image.open(os.path.join(ROOT, 'icon-maskable-512.png')).convert('RGBA')
