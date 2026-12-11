@@ -7,7 +7,7 @@ from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 BG = '#101419'
-ICON_BG = (26, 26, 26)
+ICON_BG = (16, 20, 25)
 
 def web():
     www = os.path.join(HERE, 'www')
@@ -40,7 +40,7 @@ def android(version):
         fg.paste(mask.resize((inner, inner), Image.LANCZOS), ((fs - inner) // 2, (fs - inner) // 2))
         fg.save(os.path.join(d, 'ic_launcher_foreground.png'))
     with open(os.path.join(res, 'values/ic_launcher_background.xml'), 'w') as f:
-        f.write('<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <color name="ic_launcher_background">#1A1A1A</color>\n</resources>\n')
+        f.write('<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <color name="ic_launcher_background">#101419</color>\n</resources>\n')
     # 스플래시 (어두운 바탕 + 가운데 아이콘)
     for dirpath, _, files in os.walk(res):
         for fn in files:
@@ -56,7 +56,7 @@ def android(version):
     x = open(st, encoding='utf-8').read()
     x = x.replace('<item name="android:background">@drawable/splash</item>',
                   '<item name="android:background">@drawable/splash</item>\n'
-                  '        <item name="windowSplashScreenBackground">#1A1A1A</item>\n'
+                  '        <item name="windowSplashScreenBackground">#101419</item>\n'
                   '        <item name="postSplashScreenTheme">@style/AppTheme.NoActionBar</item>')
     open(st, 'w', encoding='utf-8').write(x)
     # 버전, 서명
