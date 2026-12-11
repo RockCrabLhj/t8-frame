@@ -37,3 +37,7 @@ id:Hwoarang-f,n,df#4 = 초스카이, 초스카   # 커맨드로 안 좁혀질 �
 - 최신 APK: https://github.com/RockCrabLhj/t8-frame/releases/latest/download/t8-frame.apk
 - 프레임 데이터는 앱 안에 들어 있어 인터넷 없이도 볼 수 있고, 인터넷이 되면 사이트에서 최신 `data/*.json`을 받아 캐시합니다. 데이터만 바뀐 패치는 앱을 다시 설치할 필요가 없습니다.
 - 앱 설정은 `app/` 폴더(`capacitor.config.json`, `prepare.py`)에 있습니다. APK 서명 키는 저장소 Secrets(`ANDROID_KEYSTORE_B64`, `ANDROID_KEYSTORE_PASSWORD`)에 둡니다. 없으면 빌드마다 임시 키로 서명합니다.
+
+## 라즈베리파이로 직접 호스팅
+
+GitHub Pages 대신 집의 라즈베리파이에서 사이트를 돌리는 방법은 [tools/pi/README.md](tools/pi/README.md)에 있습니다. 파이에서 한 줄로 설치되고, `main`이 바뀌면 5분 안에 자동 반영됩니다.
