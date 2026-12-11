@@ -41,7 +41,10 @@ button,a{-webkit-tap-highlight-color:transparent}
 .slant{clip-path:polygon(var(--cut,9px) 0,100% 0,calc(100% - var(--cut,9px)) 100%,0 100%)}
 
 /* 캐릭터 선택 화면 */
-#home{min-height:100dvh;padding-block:calc(env(safe-area-inset-top,0px) + 28px) 40px}
+#home{min-height:100dvh;padding-block:calc(env(safe-area-inset-top,0px) + 28px) 40px;position:relative;isolation:isolate}
+/* 배경: 철권8 공식 아트(폐허 도시, © Bandai Namco)를 어둡게 깔아 둔다 */
+#home::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,color-mix(in srgb,var(--bg) 20%,transparent),color-mix(in srgb,var(--bg) 60%,transparent)),url(img/home-bg.jpg) center/cover no-repeat}
+#home[hidden]::before{display:none}
 #home .in{max-width:900px;margin:0 auto;padding-left:max(var(--gutter),env(safe-area-inset-left,0px));padding-right:max(var(--gutter),env(safe-area-inset-right,0px))}
 #home .ttlw{position:relative;display:inline-block}
 #home .patch{position:absolute;right:2px;top:100%;margin-top:6px;font:600 13px/1 var(--font-display);letter-spacing:0.06em;color:var(--ink);white-space:nowrap}
@@ -230,7 +233,7 @@ img.ki{object-fit:contain;-webkit-user-drag:none;user-select:none}
     <div class="hbar"><button class="palbtn" aria-label="색상 설정"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1 0 1.6-.8 1.6-1.6 0-.4-.2-.8-.4-1.1-.3-.3-.4-.6-.4-1.1 0-.9.7-1.6 1.6-1.6H16a5 5 0 0 0 5-5C21 6.6 17 3 12 3zM6.5 12a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3-4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3 4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/></svg>색상</button></div>
     <h2 class="ttl"><span class="ttlw">CHARACTER LIST<span class="patch" id="patch"></span></span></h2>
     <div id="roster"></div>
-    <footer>프레임 데이터는 <a href="https://tekkendocs.com">tekkendocs.com</a>과 <a href="https://wavu.wiki">Wavu Wiki</a> 기여자들이 정리한 것이며, rbnorway.org에도 감사를 전합니다. 비공식 팬 제작 도구입니다.</footer>
+    <footer>프레임 데이터는 <a href="https://tekkendocs.com">tekkendocs.com</a>과 <a href="https://wavu.wiki">Wavu Wiki</a> 기여자들이 정리한 것이며, rbnorway.org에도 감사를 전합니다. 배경 그림은 반다이남코의 철권8 공식 아트입니다. 비공식 팬 제작 도구입니다.</footer>
   </div>
 </section>
 <div id="frames" hidden>
