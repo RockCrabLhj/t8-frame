@@ -41,3 +41,7 @@ id:Hwoarang-f,n,df#4 = 초스카이, 초스카   # 커맨드로 안 좁혀질 �
 ## 라즈베리파이로 직접 호스팅
 
 GitHub Pages 대신 집의 라즈베리파이에서 사이트를 돌리는 방법은 [tools/pi/README.md](tools/pi/README.md)에 있습니다. 파이에서 한 줄로 설치되고, `main`이 바뀌면 5분 안에 자동 반영됩니다.
+
+## 디스코드 봇
+
+디스코드에서 `/프레임 캐릭터:폴 기술:붕권` 처럼 기술 프레임을 찾는 봇이 `bot/` 에 있습니다. Cloudflare Workers 무료 플랜에서 돌아가며, 설정 방법은 [bot/README.md](bot/README.md) 를 보세요.
