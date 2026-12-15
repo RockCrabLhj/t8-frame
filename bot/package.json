@@ -1,0 +1,14 @@
+{
+  "name": "t8-frame-bot",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node build.mjs && node test/test.mjs",
+    "deploy": "wrangler deploy",
+    "register": "node register.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "^4.173.1"
+  }
+}

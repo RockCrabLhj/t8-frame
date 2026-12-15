@@ -1,0 +1,12 @@
+name = "t8-frame-bot"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[build]
+command = "node build.mjs"
+
+[vars]
+# 프레임 데이터를 읽어 올 사이트 주소 (끝에 / 필요)
+DATA_BASE = "https://rockcrablhj.github.io/t8-frame/"
+# DISCORD_PUBLIC_KEY 는 비밀 값으로 넣는다 (wrangler secret / GitHub Actions)
